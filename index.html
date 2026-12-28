@@ -41,8 +41,8 @@ header .gh { margin-right: -12px; }
 
 /* search: shrinks over the first pixels of scroll. --y is the scroll distance, --p goes from 0 (full size) to 1 (compact).
    The margin gives back the lost height, so the results never jump. */
-html { scroll-padding-top: 183px; }
-.find { --p: calc(var(--y, 0) / 44); margin-bottom: calc(44px * var(--p)); position: sticky; top: 52px; z-index: 2; background: var(--bg); }
+html { scroll-padding-top: 182px; }
+.find { --p: calc(var(--y, 0) / 60); margin-bottom: calc(60px * var(--p)); position: sticky; top: 52px; z-index: 2; background: var(--bg); }
 .find > div { border-bottom: 1px solid var(--line); padding-top: 12px; }
 .field { position: relative; }
 .field svg { position: absolute; left: calc(28px - 4px * var(--p)); top: 50%; width: calc(26px - 6px * var(--p)); aspect-ratio: 1; transform: translateY(-50%); color: var(--mute); pointer-events: none; }
@@ -50,7 +50,7 @@ html { scroll-padding-top: 183px; }
 #q::placeholder { color: var(--mute); opacity: 1; }
 #q:is(:hover, :focus) { border-color: var(--fg); }
 #q:focus { box-shadow: inset 0 0 0 1px var(--fg); }
-.controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding: calc(28px - 16px * var(--p)) 0 14px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding: calc(28px - 16px * var(--p)) 0; }
 .seg { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; }
 .seg button { background: none; border: 0; padding: 5px 16px; border-radius: 999px; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
@@ -66,7 +66,7 @@ html { scroll-padding-top: 183px; }
 
 /* categories and results */
 .body { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 40px; padding-top: 24px; padding-bottom: 96px; align-items: start; }
-nav { position: sticky; top: 207px; max-height: calc(100vh - 227px); overflow: auto; margin-left: -12px; }
+nav { position: sticky; top: 206px; max-height: calc(100vh - 226px); overflow: auto; margin-left: -12px; }
 nav button { display: flex; justify-content: space-between; gap: 14px; width: 100%; padding: 7px 12px; border: 0; border-radius: 12px; background: none; text-align: left; cursor: pointer; }
 nav button:hover { background: var(--soft); }
 nav button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
@@ -97,7 +97,7 @@ nav [aria-pressed="true"] span { color: inherit; }
   html { scroll-padding-top: 116px; }
   .find, .find > div { display: contents; }
   .field { --p: calc(min(var(--y, 0), 16) / 16); margin-bottom: calc(16px * var(--p)); position: sticky; top: 52px; z-index: 2; padding: 8px 16px; background: var(--bg); }
-  .controls { gap: 10px 14px; margin: 0 16px; padding: 16px 0 14px; border-bottom: 1px solid var(--line); }
+  .controls { gap: 10px 14px; margin: 0 16px; padding: 16px 0 24px; border-bottom: 1px solid var(--line); }
   .pill, .switch, nav button { min-height: 44px; }
   #theme { padding: 6px 14px; }
   .gh .lbl { display: none; }
@@ -215,7 +215,7 @@ $("q").oninput = () => { clearTimeout(timer); timer = setTimeout(reset, 120); };
 $("lib").onchange = $("free").onchange = reset;
 $("more").onclick = () => { state.shown += 60; render(); };
 document.querySelectorAll("[data-mode]").forEach(b => (b.onclick = () => { state.mode = b.dataset.mode; state.category = ""; reset(); }));
-const shrink = () => root.style.setProperty("--y", Math.max(0, Math.min(scrollY, 44)));
+const shrink = () => root.style.setProperty("--y", Math.max(0, Math.min(scrollY, 60)));
 addEventListener("scroll", shrink, { passive: true });
 shrink();
 addEventListener("keydown", e => { if (e.key === "/" && !/INPUT|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $("q").focus(); } });

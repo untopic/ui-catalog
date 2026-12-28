@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI catalog</title>
+<script>
+// apply the saved theme before first paint
+try { const t = localStorage.getItem("ui-catalog-theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
+</script>
+<style>
+/* Visual style from https://untopic.github.io/global-currency-sans/ */
+@font-face { font-family: "GCS"; src: url("fonts/GlobalCurrencySans-VF.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #000); --fg: light-dark(#0b0b0c, #f4f4f2); --mute: light-dark(#6c6c73, #8b8b92);
+  --line: light-dark(#e3e3e6, #26262a); --soft: light-dark(#f4f4f5, #121214);
+  --accent: light-dark(#6d28d9, #b79bff); --hover: light-dark(#7c3aed, #b79bff);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 15px/1.5 Helvetica, "Helvetica Neue", Arial, "GCS", sans-serif; -webkit-font-smoothing: antialiased; }
+button, select, input { font: inherit; color: inherit; }
+.wrap { padding: 0 20px; max-width: 1440px; margin: 0 auto; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* top bar */
+header { position: sticky; top: 0; z-index: 3; background: var(--bg); }
+header .wrap { display: flex; align-items: center; gap: 22px; height: 52px; }
+.name { font: inherit; font-weight: 500; margin: 0; white-space: nowrap; }
+.crumb { color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.spacer { flex: 1; }
+.pill { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px; border: 0; border-radius: 999px; background: var(--soft); color: var(--fg); white-space: nowrap; cursor: pointer; transition: background-color .12s ease-out; }
+.pill:hover { background: var(--line); }
+.pill svg { width: 16px; height: 16px; }
+#theme { padding: 6px 10px; flex: none; }
+
+/* search */
+.find { position: sticky; top: 52px; z-index: 2; background: var(--bg); }
+.find > div { border-bottom: 1px solid var(--line); padding-top: 12px; }
+.field { position: relative; }
+.field svg { position: absolute; left: 28px; top: 50%; width: 26px; height: 26px; margin-top: -13px; color: var(--mute); pointer-events: none; }
+#q { appearance: none; display: block; width: 100%; height: 80px; padding: 0 28px 0 70px; border: 1px solid light-dark(#8e8e96, #5c5c64); border-radius: 999px; background: var(--bg); font: 400 28px/1.2 "GCS", Helvetica, Arial, sans-serif; letter-spacing: -.01em; caret-color: var(--accent); outline: none; transition: border-color .12s ease-out; }
+#q::placeholder { color: var(--mute); opacity: 1; }
+#q:is(:hover, :focus) { border-color: var(--fg); }
+#q:focus { box-shadow: inset 0 0 0 1px var(--fg); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding: 14px 0; }
+.seg { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; }
+.seg button { background: none; border: 0; padding: 5px 16px; border-radius: 999px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.pick { position: relative; }
+.pick select { appearance: none; max-width: 230px; padding-right: 34px; text-overflow: ellipsis; }
+.pick::after { content: ""; position: absolute; right: 16px; top: 12px; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.3px 1.3px 0; transform: rotate(45deg); pointer-events: none; }
+.switch { display: inline-flex; align-items: center; gap: 10px; min-height: 36px; cursor: pointer; }
+.switch input { appearance: none; width: 34px; height: 20px; border-radius: 999px; background: light-dark(#8e8e96, #5c5c64); position: relative; cursor: pointer; margin: 0; transition: background .15s; }
+.switch input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); transition: transform .15s; }
+.switch input:checked { background: var(--fg); }
+.switch input:checked::after { transform: translateX(14px); }
+#count { margin: 0 0 0 auto; color: var(--mute); font-variant-numeric: tabular-nums; }
+
+/* categories and results */
+.body { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 40px; padding-top: 24px; padding-bottom: 96px; align-items: start; }
+nav { position: sticky; top: 238px; max-height: calc(100vh - 258px); overflow: auto; margin-left: -12px; }
+nav button { display: flex; justify-content: space-between; gap: 14px; width: 100%; padding: 7px 12px; border: 0; border-radius: 12px; background: none; text-align: left; cursor: pointer; }
+nav button:hover { background: var(--soft); }
+nav button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+nav button:focus-visible { outline-offset: -2px; }
+nav span { color: var(--mute); font-variant-numeric: tabular-nums; }
+nav [aria-pressed="true"] span { color: inherit; }
+#list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 32px 20px; }
+.row { display: flex; flex-direction: column; align-items: flex-start; }
+.meta { font-size: 13px; color: var(--mute); }
+.thumb { display: block; color: inherit; width: 100%; aspect-ratio: 40 / 21; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--soft); transition: border-color .12s ease-out; }
+.thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.thumb svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: color .12s ease-out; }
+.thumb .f { fill: currentColor; } .thumb .l { opacity: .3; } .thumb .t { stroke-width: 3; } .thumb .a { stroke: var(--accent); stroke-width: 2; } .thumb .i { stroke: var(--soft); }
+.row .title { font: 700 21px/1.2 "GCS", Helvetica, Arial, sans-serif; letter-spacing: -.015em; margin: 4px 0 6px; color: inherit; text-decoration: none; overflow-wrap: anywhere; transition: color .12s ease-out; }
+.thumb:hover { border-color: var(--hover); }
+.title:hover, .thumb:hover ~ .title, .thumb:hover svg { color: var(--hover); }
+.row p { margin: 0 0 6px; max-width: 56ch; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.row .copy { margin-top: 6px; }
+#more { margin-top: 32px; }
+
+@media (max-width: 760px) {
+  .wrap { padding: 0 16px; }
+  .crumb { flex: 1; }
+  .spacer { display: none; }
+  #q { height: 64px; padding: 0 20px 0 54px; font-size: 20px; }
+  .field svg { left: 21px; width: 21px; height: 21px; margin-top: -10.5px; }
+  .find { position: static; }
+  .controls { gap: 10px 14px; }
+  .pill, .switch, nav button { min-height: 44px; }
+  #theme { padding: 6px 14px; }
+  .pick::after { top: 16px; }
+  .seg button { padding: 8px 16px; }
+  #count { margin: 0; width: 100%; }
+  .body { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 14px; padding-bottom: 64px; }
+  nav { position: sticky; top: 52px; z-index: 1; display: flex; gap: 6px; margin: 0 -16px; padding: 8px 16px; background: var(--bg); overflow-x: auto; scrollbar-width: none; }
+  nav button { width: auto; flex: none; align-items: center; background: var(--soft); border-radius: 999px; padding: 6px 14px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1 class="name">UI catalog</h1>
+  <span class="crumb" id="crumb"></span>
+  <span class="spacer"></span>
+  <button class="pill" id="theme" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+</div></header>
+<div class="wrap find"><div>
+  <div class="field">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg>
+    <input id="q" type="search" placeholder="Search" aria-label="Search the catalog" autocomplete="off" spellcheck="false" autofocus>
+  </div>
+  <div class="controls">
+    <span class="seg" role="group" aria-label="What to search">
+      <button type="button" data-mode="components" aria-pressed="true">Components</button>
+      <button type="button" data-mode="libraries" aria-pressed="false">Libraries</button>
+    </span>
+    <span class="pick" id="pick"><select class="pill" id="lib" aria-label="Library"><option value="">All libraries</option></select></span>
+    <label class="switch"><input id="free" type="checkbox"> Free only</label>
+    <p id="count" role="status"></p>
+  </div>
+</div></div>
+<div class="wrap body">
+  <nav id="cats" aria-label="Categories"></nav>
+  <main><ul id="list"></ul><button class="pill" id="more" type="button">Show more</button></main>
+</div>
+<script src="search.js"></script>
+<script src="thumbs.js"></script>
+<script src="data/site-data.js"></script>
+<script>
+const $ = id => document.getElementById(id), D = CATALOG, byId = Object.fromEntries(D.libraries.map(l => [l.id, l]));
+const components = D.components.map(c => ({ ...c, keywords: `${D.componentCategories[c.category]} ${byId[c.library].name} ${byId[c.library].stack.join(" ")}` }));
+// Browse order: real previews first, taking one from each library in turn. Search relevance still comes first.
+const turn = {};
+for (const c of components) { const k = c.library + !c.image; c.turn = (turn[k] = (turn[k] || 0) + 1) + (c.image ? 0 : 1e6); }
+components.sort((a, b) => a.turn - b.turn);
+const libraries = D.libraries.map(l => ({ ...l, title: l.name, tier: l.pricing === "freemium" ? "free" : l.pricing, keywords: [...l.tags, ...l.stack, l.bestFor, D.libraryCategories[l.category]].join(" ") }));
+const state = { mode: "components", category: "", shown: 60 };
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const tierText = { free: "Free", pro: "Paid", paid: "Paid", freemium: "Free and paid", unknown: "Check price on site" };
+
+for (const l of [...D.libraries].sort((a, b) => a.name.localeCompare(b.name))) if (D.components.some(c => c.library === l.id)) $("lib").append(new Option(l.name, l.id));
+
+function thumb(x) {
+  const draw = () => (box.innerHTML = `<svg viewBox="0 0 120 63" aria-hidden="true">${THUMBS[x.category]}</svg>`);
+  const box = el("a", { className: "thumb", href: x.url, target: "_blank", rel: "noreferrer", tabIndex: -1 });
+  box.setAttribute("aria-hidden", "true"); // the title right below is the same link
+  if (x.image) box.append(el("img", { loading: "lazy", decoding: "async", referrerPolicy: "no-referrer", alt: "", onerror: draw, src: x.image }));
+  else draw();
+  return box;
+}
+function row(x) {
+  const isLib = state.mode === "libraries";
+  const meta = isLib ? [D.libraryCategories[x.category], tierText[x.pricing], x.stack.join(", ")] : [byId[x.library].name, D.componentCategories[x.category], tierText[x.tier]];
+  const li = el("li", { className: "row" }, el("span", { className: "meta", textContent: meta.filter(Boolean).join(" · ") }),
+    el("a", { href: x.url, target: "_blank", rel: "noreferrer", textContent: x.title, className: "title" }), el("p", { textContent: x.description }));
+  if (!isLib) li.prepend(thumb(x));
+  if (isLib) li.append(el("p", { textContent: `Best for: ${x.bestFor}` }));
+  if (x.install && x.tier !== "pro") {
+    const b = el("button", { className: "pill copy", textContent: "Copy install", title: x.install });
+    b.setAttribute("aria-label", `Copy install command for ${x.title}`);
+    b.onclick = async () => {
+      try { await navigator.clipboard.writeText(x.install); b.textContent = "Copied"; } catch { prompt("Copy this command:", x.install); }
+      setTimeout(() => (b.textContent = "Copy install"), 1500);
+    };
+    li.append(b);
+  }
+  return li;
+}
+function render() {
+  const isLib = state.mode === "libraries", items = isLib ? libraries : components;
+  const cats = isLib ? D.libraryCategories : D.componentCategories;
+  const opts = { library: isLib ? "" : $("lib").value, free: $("free").checked };
+  const base = CatalogSearch.search(items, $("q").value, opts);
+  const counts = {}; for (const x of base) counts[x.category] = (counts[x.category] || 0) + 1;
+  const hits = state.category ? base.filter(x => x.category === state.category) : base;
+  $("pick").hidden = isLib;
+  document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === state.mode));
+  const { scrollLeft, scrollTop } = $("cats"); // rebuilding the list would lose its scroll position
+  $("cats").replaceChildren(...[["", "All"], ...Object.entries(cats)].filter(([id]) => !id || counts[id] || id === state.category).map(([id, label]) => {
+    const b = el("button", {}, label, el("span", { textContent: id ? counts[id] || 0 : base.length }));
+    b.dataset.cat = id;
+    b.setAttribute("aria-pressed", id === state.category);
+    b.onclick = () => { state.category = id; state.shown = 60; render(); toResults(); document.querySelector(`[data-cat="${id}"]`).focus({ preventScroll: true }); };
+    return b;
+  }));
+  $("cats").scrollTo(scrollLeft, scrollTop);
+  $("count").textContent = hits.length ? `${hits.length.toLocaleString("en")} ${hits.length === 1 ? (isLib ? "library" : "component") : isLib ? "libraries" : "components"}` : "Nothing matches. Try fewer words or clear a filter.";
+  $("list").replaceChildren(...hits.slice(0, state.shown).map(row));
+  $("more").hidden = hits.length <= state.shown;
+}
+// After a filter change deep in the list, go back to the first result.
+function toResults() {
+  const find = document.querySelector(".find"), pinned = getComputedStyle(find).position === "sticky" ? find.offsetHeight : 0;
+  const top = document.querySelector(".body").offsetTop - document.querySelector("header").offsetHeight - pinned;
+  if (scrollY > top) scrollTo(0, top);
+}
+const reset = () => { state.shown = 60; render(); toResults(); };
+let timer;
+$("q").oninput = () => { clearTimeout(timer); timer = setTimeout(reset, 120); };
+$("lib").onchange = $("free").onchange = reset;
+$("more").onclick = () => { state.shown += 60; render(); };
+document.querySelectorAll("[data-mode]").forEach(b => (b.onclick = () => { state.mode = b.dataset.mode; state.category = ""; reset(); }));
+addEventListener("keydown", e => { if (e.key === "/" && !/INPUT|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $("q").focus(); } });
+const root = document.documentElement, isDark = () => getComputedStyle(root).colorScheme === "dark" || (!root.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+const labelTheme = () => $("theme").setAttribute("aria-label", `Switch to ${isDark() ? "light" : "dark"} mode`);
+$("theme").onclick = () => { root.dataset.theme = isDark() ? "light" : "dark"; try { localStorage.setItem("ui-catalog-theme", root.dataset.theme); } catch {} labelTheme(); };
+labelTheme();
+$("crumb").textContent = `${D.libraries.length} libraries | ${D.components.length.toLocaleString("en")} components`;
+render();
+</script>
+</body>
+</html>

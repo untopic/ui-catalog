@@ -1,0 +1,23 @@
+// Drawn stand-ins, one per component category, for components without a preview image. Canvas: 120 x 63.
+globalThis.THUMBS = {
+  sound: '<path d="M36 27v9M44 20v23M52 25v13M60 13v37M68 22v19M76 17v29M84 27v9"/>',
+  "ai-chat": '<rect x="28" y="13" width="42" height="14" rx="7"/><rect x="50" y="35" width="42" height="14" rx="7" class="f"/><path d="M37 20h20"/>',
+  shaders: '<path d="M20 22c14-14 26 14 40 0s26 14 40 0M20 32c14-14 26 14 40 0s26 14 40 0M20 42c14-14 26 14 40 0s26 14 40 0"/>',
+  charts: '<path d="M30 12v38h60"/><path d="M40 50V36h8v14M54 50V26h8v24M68 50V18h8v32" class="f"/>',
+  cursor: '<path d="m52 16 22 18-11 1-6 10z" class="f"/><path d="M42 12l3 4M36 24h5M62 8v4"/>',
+  scroll: '<rect x="48" y="11" width="24" height="41" rx="12"/><path d="M60 20v8" class="t"/><path d="m55 38 5 5 5-5"/>',
+  text: '<path d="M38 47 52 15l14 32M43 36h18"/><path d="M76 14v36M71 14h10M71 50h10" class="a"/>',
+  loaders: '<circle cx="60" cy="31" r="15" class="l"/><path d="M60 16a15 15 0 0 1 15 15" class="t"/>',
+  transitions: '<rect x="28" y="15" width="34" height="33" rx="5" class="l"/><rect x="58" y="15" width="34" height="33" rx="5" class="f"/><path d="M39 31h12m-4-4 4 4-4 4"/>',
+  buttons: '<rect x="32" y="20" width="56" height="23" rx="11.5" class="f"/><path d="M48 31.5h24" class="i"/>',
+  forms: '<rect x="28" y="22" width="64" height="20" rx="5"/><path d="M36 27v10" class="a"/><path d="M42 32h24" class="l"/>',
+  overlays: '<rect x="22" y="10" width="76" height="43" rx="5" class="l"/><rect x="39" y="18" width="42" height="27" rx="5" class="f"/><path d="M46 26h20M46 33h28" class="i"/>',
+  feedback: '<rect x="26" y="20" width="68" height="23" rx="7"/><circle cx="38" cy="31.5" r="5" class="f"/><path d="M50 28h34M50 35h22"/>',
+  navigation: '<rect x="24" y="12" width="72" height="39" rx="5" class="l"/><path d="M24 22h72" class="l"/><path d="M31 17h10M48 17h8M62 17h8" class="t"/>',
+  media: '<rect x="34" y="12" width="52" height="39" rx="5"/><circle cx="48" cy="24" r="4" class="f"/><path d="m34 45 15-13 11 9 9-7 17 13"/>',
+  sections: '<rect x="28" y="8" width="64" height="47" rx="5" class="l"/><path d="M42 20h36" class="t"/><path d="M48 28h24"/><rect x="51" y="36" width="18" height="9" rx="4.5" class="f"/>',
+  cards: '<rect x="24" y="14" width="33" height="35" rx="5" class="f"/><rect x="63" y="14" width="33" height="15" rx="5"/><rect x="63" y="34" width="33" height="15" rx="5"/>',
+  themes: '<circle cx="50" cy="31" r="13"/><circle cx="60" cy="31" r="13" class="l"/><circle cx="70" cy="31" r="13" class="f"/>',
+  utilities: '<path d="m46 19-13 12 13 12M74 19l13 12-13 12M65 14 55 48"/>',
+  other: '<rect x="38" y="12" width="18" height="17" rx="4"/><rect x="64" y="12" width="18" height="17" rx="8.5" class="f"/><rect x="38" y="35" width="18" height="17" rx="4" class="l"/><rect x="64" y="35" width="18" height="17" rx="4"/>',
+};

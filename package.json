@@ -1,0 +1,13 @@
+{
+  "name": "ui-catalog",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "search": "node scripts/search.mjs",
+    "harvest": "node scripts/harvest.mjs",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test"
+  }
+}

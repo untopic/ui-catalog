@@ -1,9 +1,9 @@
-# Re-imports the components every week and publishes the result if the tests pass.
+# Re-imports the components every month and publishes the result if the tests pass.
 # Run it by hand from the Actions tab, or with: gh workflow run update.yml
 name: Update catalog
 on:
   schedule:
-    - cron: "17 5 * * 1" # Mondays, 05:17 UTC
+    - cron: "17 5 1 * *" # the 1st of each month, 05:17 UTC
   workflow_dispatch:
 permissions:
   contents: write

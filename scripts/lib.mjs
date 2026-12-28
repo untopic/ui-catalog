@@ -55,3 +55,12 @@ export function withKeywords(components) {
   const byId = Object.fromEntries(libraries.map(l => [l.id, l]));
   return components.map(c => ({ ...c, keywords: `${COMPONENT_CATEGORIES[c.category][0]} ${byId[c.library].name} ${byId[c.library].stack.join(" ")}` }));
 }
+
+// What a new import of one library lost compared with the last one, as "name before → after". Empty means it looks normal.
+export const losses = (before, after) => Object.entries({
+  components: () => true,
+  previews: r => r.image,
+  free: r => r.tier === "free",
+  descriptions: r => !/ from [^.]+\.$/.test(r.description),
+}).map(([name, has]) => [name, before.filter(has).length, after.filter(has).length])
+  .filter(([, was, now]) => was - now > 3 && now < was * 0.7).map(([name, was, now]) => `${name} ${was} → ${now}`);

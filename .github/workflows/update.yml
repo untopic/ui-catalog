@@ -1,0 +1,39 @@
+# Re-imports the components every week and publishes the result if the tests pass.
+# Run it by hand from the Actions tab, or with: gh workflow run update.yml
+name: Update catalog
+on:
+  schedule:
+    - cron: "17 5 * * 1" # Mondays, 05:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: update-catalog
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - id: harvest
+        run: npm run harvest
+        continue-on-error: true # a library that fails keeps its previous entries; the last step reports it
+      - run: npm run build
+      - run: npm test
+      - name: Publish changes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add CATALOG.md data
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update components"
+          git push
+          # A push from a workflow does not rebuild the site by itself.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Report libraries that could not be updated
+        if: steps.harvest.outcome == 'failure'
+        run: |
+          echo "::error::Some libraries kept their previous entries. Look for FAILED in the harvest step."
+          exit 1

@@ -152,7 +152,7 @@ nav [aria-pressed="true"] span { color: inherit; }
   <main><ul id="list"></ul><button class="pill" id="more" type="button">Show more</button></main>
 </div>
 <script src="search.js"></script>
-<script src="thumbs.js"></script>
+<script src="thumbs.js?v=2"></script><!-- raise v when thumbs.js changes, so no browser pairs this page with an old copy -->
 <script src="data/site-data.js"></script>
 <script>
 const $ = id => document.getElementById(id), D = CATALOG, byId = Object.fromEntries(D.libraries.map(l => [l.id, l]));

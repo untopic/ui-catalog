@@ -14,7 +14,7 @@
 | Charts and data | `charts` | 295 | shadcncraft (148), SmoothUI (32), assistant-ui (16), Tailark (15) |
 | Cursor and hover | `cursor` | 201 | React Bits (54), SmoothUI (36), Aceternity UI (18), Unlumen UI (17) |
 | Scroll | `scroll` | 115 | shadcncraft (20), Aceternity UI (15), SmoothUI (13), Moving parts (13) |
-| Text effects | `text` | 297 | shadcncraft (60), SmoothUI (34), React Bits (31), Aceternity UI (24) |
+| Text effects | `text` | 296 | shadcncraft (59), SmoothUI (34), React Bits (31), Aceternity UI (24) |
 | Loaders and progress | `loaders` | 137 | shadcncraft (40), SmoothUI (13), Aceternity UI (9), HeroUI (7) |
 | Transitions and reveals | `transitions` | 101 | SmoothUI (25), Transitions.dev (15), React Bits (13), Unlumen UI (10) |
 | Buttons and toggles | `buttons` | 232 | shadcncraft (26), SmoothUI (19), Kokonut UI (13), Unlumen UI (12) |
@@ -24,7 +24,7 @@
 | Navigation | `navigation` | 252 | shadcncraft (59), SmoothUI (24), Aceternity UI (23), Tailark (13) |
 | Media and galleries | `media` | 417 | Tailark (103), shadcncraft (74), Aceternity UI (42), SmoothUI (37) |
 | Page sections | `sections` | 589 | shadcncraft (217), Tailark (158), Planes (70), Aceternity UI (35) |
-| Cards and layout | `cards` | 279 | shadcncraft (54), React Bits (21), SmoothUI (20), assistant-ui (19) |
+| Cards and layout | `cards` | 280 | shadcncraft (55), React Bits (21), SmoothUI (20), assistant-ui (19) |
 | Themes | `themes` | 40 | tweakcn (36), daisyUI (1), assistant-ui (1), Aceternity UI (1) |
 | Hooks and utilities | `utilities` | 48 | HextaUI (10), shadcncraft (8), Unlumen UI (6), coss ui (4) |
 

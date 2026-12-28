@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import "./thumbs.js";
-import { libraries, loadComponents, withKeywords, search, LIBRARY_CATEGORIES, COMPONENT_CATEGORIES } from "./scripts/lib.mjs";
+import { libraries, loadComponents, withKeywords, search, losses, LIBRARY_CATEGORIES, COMPONENT_CATEGORIES } from "./scripts/lib.mjs";
 
 const components = loadComponents(), indexed = withKeywords(components);
 const cli = (...a) => spawnSync(process.execPath, ["scripts/search.mjs", ...a], { encoding: "utf8", cwd: import.meta.dirname });
@@ -21,13 +21,21 @@ test("components are complete, unique and belong to a library", () => {
   const ids = new Set(libraries.map(l => l.id));
   assert.equal(new Set(components.map(c => c.id)).size, components.length);
   for (const c of components) {
-    assert.ok(c.title && c.description && URL.canParse(c.url), c.id);
+    assert.ok(c.title && c.description && URL.canParse(c.url) && /^https?:/.test(c.url), c.id);
     assert.ok(ids.has(c.library) && COMPONENT_CATEGORIES[c.category], c.id);
     assert.ok(["free", "pro", "unknown"].includes(c.tier), c.id);
     assert.ok(!c.image || c.image.startsWith("https://"), c.id);
     assert.ok(THUMBS[c.category], `${c.category} has no icon`);
   }
   for (const l of libraries.filter(l => l.source)) assert.ok(components.some(c => c.library === l.id), `${l.id} has a source but no components`);
+});
+
+test("an import that loses too much is rejected", () => {
+  const rows = Array.from({ length: 20 }, () => ({ tier: "free", image: "https://a.b/c.png", description: "Does a thing." }));
+  assert.deepEqual(losses(rows, rows.slice(0, 15)), []);
+  assert.equal(losses(rows, rows.slice(0, 5)).length, 4);
+  assert.deepEqual(losses(rows, rows.map(r => ({ ...r, tier: "pro" }))), ["free 20 → 0"]);
+  assert.deepEqual(losses([], rows), []);
 });
 
 test("search ranks, filters and falls back", () => {

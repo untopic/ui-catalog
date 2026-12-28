@@ -4,7 +4,7 @@ Find an existing UI component, effect or animation before you build one.
 
 **[Open the catalog](https://untopic.github.io/ui-catalog/)**
 
-One search covers 48 libraries and 5,460 components, from shadcn/ui and Magic UI to WebGPU shaders. Every component has a thumbnail, a description and a link. About 3,300 are free, 1,900 are paid, and the rest say to check the price. About 4,300 have an install command.
+One search covers 48 libraries and more than 5,000 components, from shadcn/ui and Magic UI to WebGPU shaders. Every component has a thumbnail, a description and a link. About 3,300 are free, 1,900 are paid, and the rest say to check the price. About 4,300 have an install command.
 
 ![The catalog page: a large search field, filters, categories on the left and component cards with previews on the right](docs/screenshot.png)
 
@@ -65,7 +65,9 @@ npm run check     # test the links
 npm test
 ```
 
-If a site fails during `harvest`, its existing entries are kept. The live site updates when changes reach the `main` branch.
+If a site fails during `harvest`, or suddenly loses a large share of its components, its existing entries are kept. The live site updates when changes reach the `main` branch.
+
+A [weekly job](.github/workflows/update.yml) imports the components again every Monday and publishes the result if the tests pass. It does not add libraries or change the hand-written entries.
 
 To add a library, follow the steps in [AGENTS.md](AGENTS.md#add-a-library). Check the site's terms before importing from it.
 

@@ -18,7 +18,7 @@ Add `--json` for structured output. Without Node, grep `data/components.jsonl`: 
 | Path | What it is | Edit by hand? |
 |---|---|---|
 | `data/libraries.json` | Hand-written library entries, and where to import each one's components from | Yes |
-| `data/components.jsonl` | Imported components | No, run `npm run harvest` |
+| `data/components.jsonl` | Imported components | No, run `npm run harvest`. A weekly GitHub job also does |
 | `CATALOG.md`, `data/site-data.js` | Generated from the two files above | No, run `npm run build` |
 | `thumbs.js` | Lucide icon for each component category, used when there is no preview image | Yes |
 | `search.js` | Search ranking, shared by the command line and `index.html` | Yes |

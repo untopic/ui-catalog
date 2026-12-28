@@ -1,7 +1,7 @@
 // Rebuilds data/components.jsonl from the public registries and indexes named in data/libraries.json.
 // Usage: node scripts/harvest.mjs [library-id ...]   (no ids = all)
 import { existsSync, writeFileSync } from "node:fs";
-import { libraries, loadComponents, categorize, root } from "./lib.mjs";
+import { libraries, loadComponents, categorize, losses, root } from "./lib.mjs";
 
 const UA = { "user-agent": "Mozilla/5.0 (compatible; ui-library-catalog)" };
 const get = async url => {
@@ -167,5 +167,13 @@ for (const { id, thumb } of libraries) if (Array.isArray(thumb)) for (const r of
   const re = new RegExp(thumb[0]);
   if (re.test(r.url)) r.image = r.url.replace(re, thumb[1]); else delete r.image;
 }
-writeFileSync(new URL("data/components.jsonl", root), rows.map(r => JSON.stringify(r)).join("\n") + "\n");
-console.log(`\n${rows.length} components. Now run: npm run build`);
+// Losing a lot at once usually means the site blocked us or changed format. Name the library to accept a real drop.
+const checked = libraries.filter(l => l.source).flatMap(({ id }) => {
+  const before = previous.filter(r => r.library === id), after = rows.filter(r => r.library === id), lost = only.length ? [] : losses(before, after);
+  if (!lost.length) return after;
+  console.error(`${id.padEnd(20)} FAILED, kept ${before.length} existing: lost too many at once (${lost.join(", ")}). To accept: npm run harvest -- ${id}`);
+  process.exitCode = 1;
+  return before;
+});
+writeFileSync(new URL("data/components.jsonl", root), checked.map(r => JSON.stringify(r)).join("\n") + "\n");
+console.log(`\n${checked.length} components. Now run: npm run build`);

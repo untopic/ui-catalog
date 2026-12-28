@@ -11,8 +11,8 @@ try { const t = localStorage.getItem("ui-catalog-theme"); if (t) document.docume
 <style>
 @font-face { font-family: "Geist"; src: url("fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Geist Mono"; src: url("fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
-/* the same file, for digits only: words stay in Geist, and a mono comma leaves gaps in 5,460 */
-@font-face { font-family: "Geist Mono Digits"; src: url("fonts/GeistMono-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+30-39; }
+/* Geist's comma, because a mono comma leaves gaps in 5,460 */
+@font-face { font-family: "Geist Comma"; src: url("fonts/Geist-Variable.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+2C; }
 :root {
   color-scheme: light dark;
   --bg: light-dark(#fff, #000); --fg: light-dark(#0b0b0c, #f4f4f2); --mute: light-dark(#6c6c73, #8b8b92);
@@ -65,7 +65,8 @@ html { scroll-padding-top: 182px; }
 .switch input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); transition: transform .15s; }
 .switch input:checked { background: var(--fg); }
 .switch input:checked::after { transform: translateX(14px); }
-#crumb, #count, nav span { font-family: "Geist Mono Digits", "Geist", Helvetica, Arial, sans-serif; }
+.name, #crumb, #count, nav span { font-family: "Geist Comma", "Geist Mono", ui-monospace, Menlo, monospace; }
+.name, #crumb, #count { font-size: 13px; text-transform: uppercase; }
 #count { margin: 0 0 0 auto; color: var(--mute); }
 
 /* categories and results */

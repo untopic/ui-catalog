@@ -1,6 +1,6 @@
 # UI catalog
 
-Find an existing UI component, effect or animation before you build one.
+Find UI components, effects and animations from multiple libraries in one search, before you build your own. The catalog updates every month.
 
 **[Open the catalog](https://untopic.github.io/ui-catalog/)**
 

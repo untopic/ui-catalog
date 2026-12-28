@@ -4,13 +4,13 @@ Find an existing UI component, effect or animation before you build one.
 
 **[Open the catalog](https://untopic.github.io/ui-catalog/)**
 
-One search covers 46 libraries and more than 5,000 components, from shadcn/ui and Magic UI to WebGPU shaders. Every component has a thumbnail, a description and a link. About 3,200 are free, 1,900 are paid, and the rest say to check the price. About 4,300 have an install command.
+One search covers 46 libraries and more than 5,000 components, from shadcn/ui and Magic UI to WebGPU shaders. Every component has a description, a link, and a preview image or icon. About 3,200 are free, 1,900 are paid, and the rest say to check the price. About 4,300 have an install command.
 
 ![The catalog page: a large search field, filters, categories on the left and component cards with previews on the right](docs/screenshot.png)
 
 ## Use it
 
-The [live site](https://untopic.github.io/ui-catalog/) needs no setup. Press `/` to jump to the search, then filter by category, library or free only.
+The [live site](https://untopic.github.io/ui-catalog/) needs no setup. Press `/` to jump to the search, then filter by category, library or free only. More results load as you scroll.
 
 To use it offline, from a terminal or with a coding agent, download it:
 
@@ -42,9 +42,9 @@ Add `--libraries` to search whole libraries, `--library <id>` to stay inside one
 
 About 1,300 components show a real preview. The rest show an icon for their category.
 
-Thirteen libraries are listed as a link only. For ReUI, shadcn.io, Annnimate, Liveblocks and Osmo, that is because their sites restrict automated collection.
+Twelve libraries are listed as a link only. For ReUI, shadcn.io, Annnimate, Liveblocks and Osmo, that is because their sites restrict automated collection.
 
-Component entries are a snapshot. Check the linked page for the current price, licence and install steps.
+Component entries are refreshed on the 1st of each month. Check the linked page for the current price, licence and install steps.
 
 ## Add the skill to Claude Code
 
@@ -67,7 +67,9 @@ npm test
 
 If a site fails during `harvest`, or suddenly loses a large share of its components, its existing entries are kept. The live site updates when changes reach the `main` branch.
 
-A [monthly job](.github/workflows/update.yml) imports the components again on the 1st of each month and publishes the result if the tests pass. It does not add libraries or change the hand-written entries.
+A [monthly job](.github/workflows/update.yml) does this import on GitHub and publishes the result if the tests pass. It does not add libraries or change the hand-written entries. To run it sooner, use **Run workflow** on its [Actions page](https://github.com/untopic/ui-catalog/actions/workflows/update.yml).
+
+Some common components come without a description. Those use our own, from [definitions.json](data/definitions.json).
 
 To add a library, follow the steps in [AGENTS.md](AGENTS.md#add-a-library). Check the site's terms before importing from it.
 
@@ -79,6 +81,6 @@ The site has no tracking or cookies. Your light or dark choice is saved in your 
 
 The code in this repository is available under the [MIT License](LICENSE). That does not cover the third-party content, fonts and icons described below.
 
-This catalog stores names, links, install commands, short descriptions and links to preview images. It holds no component code or copies of the images. Names and component descriptions come from each library and belong to their owners. Each library's own licence applies to its code. If you own a library listed here and want an entry changed or removed, open an issue.
+This catalog stores names, links, install commands, short descriptions and links to preview images. It holds no component code or copies of the images. Names and most component descriptions come from each library and belong to their owners. Each library's own licence applies to its code. If you own a library listed here and want an entry changed or removed, open an issue.
 
 The page uses the [Geist and Geist Mono](https://github.com/vercel/geist-font) typefaces, under the [SIL Open Font License](fonts/OFL.txt). Components without a preview show a [Lucide](https://lucide.dev) icon, under [its licence](LUCIDE-LICENSE.txt).

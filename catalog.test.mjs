@@ -25,7 +25,7 @@ test("components are complete, unique and belong to a library", () => {
     assert.ok(ids.has(c.library) && COMPONENT_CATEGORIES[c.category], c.id);
     assert.ok(["free", "pro", "unknown"].includes(c.tier), c.id);
     assert.ok(!c.image || c.image.startsWith("https://"), c.id);
-    assert.ok(THUMBS[c.category], `${c.category} has no drawing`);
+    assert.ok(THUMBS[c.category], `${c.category} has no icon`);
   }
   for (const l of libraries.filter(l => l.source)) assert.ok(components.some(c => c.library === l.id), `${l.id} has a source but no components`);
 });

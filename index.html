@@ -87,10 +87,9 @@ nav [aria-pressed="true"] span { color: inherit; }
 .tags { display: contents; list-style: none; }
 .tags li, .row .copy { padding: 2px 9px; font: 400 11px/20px "Geist Mono", ui-monospace, Menlo, monospace; letter-spacing: .02em; text-transform: uppercase; }
 .tags li { border: 1px solid var(--line); border-radius: 999px; color: var(--mute); }
-.thumb { display: block; color: inherit; width: 100%; aspect-ratio: 40 / 21; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--soft); transition: border-color .12s ease-out; }
+.thumb { display: block; position: relative; color: var(--mute); width: 100%; aspect-ratio: 40 / 21; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--soft); transition: border-color .12s ease-out; }
 .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.thumb svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: color .12s ease-out; }
-.thumb .f { fill: currentColor; } .thumb .l { opacity: .3; } .thumb .t { stroke-width: 3; } .thumb .a { stroke: var(--accent); stroke-width: 2; } .thumb .i { stroke: var(--soft); }
+.thumb svg { position: absolute; inset: 0; margin: auto; width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: color .12s ease-out; }
 .row .title { font: 500 15px/1.4 "Geist Mono", ui-monospace, Menlo, monospace; text-transform: uppercase; margin: 0 0 4px; color: inherit; text-decoration: none; overflow-wrap: anywhere; transition: color .12s ease-out; }
 .thumb:hover { border-color: var(--hover); }
 .title:hover, .thumb:hover ~ .title, .thumb:hover svg { color: var(--hover); }
@@ -171,7 +170,7 @@ const tierText = { free: "Free", pro: "Paid", paid: "Paid", freemium: "Free and 
 for (const l of [...D.libraries].sort((a, b) => a.name.localeCompare(b.name))) if (D.components.some(c => c.library === l.id)) $("lib").append(new Option(l.name, l.id));
 
 function thumb(x) {
-  const draw = () => (box.innerHTML = `<svg viewBox="0 0 120 63" aria-hidden="true">${THUMBS[x.category]}</svg>`);
+  const draw = () => (box.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${THUMBS[x.category]}</svg>`);
   const box = el("a", { className: "thumb", href: x.url, target: "_blank", rel: "noreferrer", tabIndex: -1 });
   box.setAttribute("aria-hidden", "true"); // the title right below is the same link
   if (x.image) box.append(el("img", { loading: "lazy", decoding: "async", referrerPolicy: "no-referrer", alt: "", onerror: draw, src: x.image }));
@@ -183,7 +182,7 @@ function row(x) {
   const tags = isLib ? [D.libraryCategories[x.category], tierText[x.pricing], ...x.stack] : [byId[x.library].name, D.componentCategories[x.category], tierText[x.tier]];
   const li = el("li", { className: "row" }, el("a", { href: x.url, target: "_blank", rel: "noreferrer", textContent: x.title, className: "title" }), el("p", { textContent: x.description }));
   if (!isLib) li.prepend(thumb(x));
-  if (isLib) li.append(el("p", { className: "best", title: "Best for", textContent: x.bestFor }));
+  if (isLib) li.append(el("p", { className: "best", title: "Best for", textContent: x.bestFor.replace(/\.?$/, ".") }));
   const foot = el("div", { className: "foot" }, el("ul", { className: "tags" }, ...tags.filter(Boolean).map(t => el("li", { textContent: t }))));
   li.append(foot);
   if (x.install && x.tier !== "pro") {

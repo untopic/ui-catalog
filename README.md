@@ -40,7 +40,7 @@ Add `--libraries` to search whole libraries, `--library <id>` to stay inside one
 - **Blocks and templates**: heroes, pricing, dashboards and other page sections
 - **References** that define or show a component, without code
 
-About 1,300 components show a real preview. The rest show a simple drawing of their category.
+About 1,300 components show a real preview. The rest show an icon for their category.
 
 Thirteen libraries are listed as a link only. For ReUI, shadcn.io, Annnimate, Liveblocks and Osmo, that is because their sites restrict automated collection.
 
@@ -75,8 +75,8 @@ The site has no tracking or cookies. Your light or dark choice is saved in your 
 
 ## Licence and credits
 
-The code in this repository is available under the [MIT License](LICENSE). That does not cover the third-party content and font described below.
+The code in this repository is available under the [MIT License](LICENSE). That does not cover the third-party content, fonts and icons described below.
 
 This catalog stores names, links, install commands, short descriptions and links to preview images. It holds no component code or copies of the images. Names and component descriptions come from each library and belong to their owners. Each library's own licence applies to its code. If you own a library listed here and want an entry changed or removed, open an issue.
 
-The page uses the [Geist and Geist Mono](https://github.com/vercel/geist-font) typefaces, under the [SIL Open Font License](fonts/OFL.txt).
+The page uses the [Geist and Geist Mono](https://github.com/vercel/geist-font) typefaces, under the [SIL Open Font License](fonts/OFL.txt). Components without a preview show a [Lucide](https://lucide.dev) icon, under [its licence](LUCIDE-LICENSE.txt).

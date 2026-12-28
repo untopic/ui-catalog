@@ -39,16 +39,18 @@ header .wrap { display: flex; align-items: center; gap: 22px; height: 52px; }
 header .pill { flex: none; }
 header .gh { margin-right: -12px; }
 
-/* search */
-.find { position: sticky; top: 52px; z-index: 2; background: var(--bg); }
+/* search: shrinks over the first pixels of scroll. --y is the scroll distance, --p goes from 0 (full size) to 1 (compact).
+   The margin gives back the lost height, so the results never jump. */
+html { scroll-padding-top: 183px; }
+.find { --p: calc(var(--y, 0) / 44); margin-bottom: calc(44px * var(--p)); position: sticky; top: 52px; z-index: 2; background: var(--bg); }
 .find > div { border-bottom: 1px solid var(--line); padding-top: 12px; }
 .field { position: relative; }
-.field svg { position: absolute; left: 28px; top: 50%; width: 26px; height: 26px; margin-top: -13px; color: var(--mute); pointer-events: none; }
-#q { appearance: none; display: block; width: 100%; height: 80px; padding: 0 28px 0 70px; border: 1px solid light-dark(#8e8e96, #5c5c64); border-radius: 999px; background: var(--bg); font: 400 28px/1.2 "Geist", Helvetica, Arial, sans-serif; letter-spacing: -.01em; caret-color: var(--accent); outline: none; transition: border-color .12s ease-out; }
+.field svg { position: absolute; left: calc(28px - 4px * var(--p)); top: 50%; width: calc(26px - 6px * var(--p)); aspect-ratio: 1; transform: translateY(-50%); color: var(--mute); pointer-events: none; }
+#q { appearance: none; display: block; width: 100%; height: calc(80px - 28px * var(--p)); padding: 0 28px 0 calc(70px - 12px * var(--p)); border: 1px solid light-dark(#8e8e96, #5c5c64); border-radius: 999px; background: var(--bg); font: 400 calc(28px - 8px * var(--p))/1.2 "Geist", Helvetica, Arial, sans-serif; letter-spacing: -.01em; caret-color: var(--accent); outline: none; transition: border-color .12s ease-out; }
 #q::placeholder { color: var(--mute); opacity: 1; }
 #q:is(:hover, :focus) { border-color: var(--fg); }
 #q:focus { box-shadow: inset 0 0 0 1px var(--fg); }
-.controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding: 14px 0; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding: calc(28px - 16px * var(--p)) 0 14px; }
 .seg { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; }
 .seg button { background: none; border: 0; padding: 5px 16px; border-radius: 999px; cursor: pointer; }
 .seg button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
@@ -64,7 +66,7 @@ header .gh { margin-right: -12px; }
 
 /* categories and results */
 .body { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 40px; padding-top: 24px; padding-bottom: 96px; align-items: start; }
-nav { position: sticky; top: 238px; max-height: calc(100vh - 258px); overflow: auto; margin-left: -12px; }
+nav { position: sticky; top: 207px; max-height: calc(100vh - 227px); overflow: auto; margin-left: -12px; }
 nav button { display: flex; justify-content: space-between; gap: 14px; width: 100%; padding: 7px 12px; border: 0; border-radius: 12px; background: none; text-align: left; cursor: pointer; }
 nav button:hover { background: var(--soft); }
 nav button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
@@ -89,10 +91,12 @@ nav [aria-pressed="true"] span { color: inherit; }
   .wrap { padding: 0 16px; }
   .crumb { flex: 1; }
   .spacer { display: none; }
-  #q { height: 64px; padding: 0 20px 0 54px; font-size: 20px; }
-  .field svg { left: 21px; width: 21px; height: 21px; margin-top: -10.5px; }
-  .find { position: static; }
-  .controls { gap: 10px 14px; }
+  #q { height: calc(64px - 16px * var(--p)); padding: 0 20px 0 54px; font-size: calc(20px - 2px * var(--p)); }
+  .field svg { left: 37px; width: 21px; }
+  html { scroll-padding-top: 116px; }
+  .find, .find > div { display: contents; }
+  .field { --p: calc(min(var(--y, 0), 16) / 16); margin-bottom: calc(16px * var(--p)); position: sticky; top: 52px; z-index: 2; padding: 8px 16px; background: var(--bg); }
+  .controls { gap: 10px 14px; margin: 0 16px; padding: 16px 0 14px; border-bottom: 1px solid var(--line); }
   .pill, .switch, nav button { min-height: 44px; }
   #theme { padding: 6px 14px; }
   .gh .lbl { display: none; }
@@ -100,7 +104,7 @@ nav [aria-pressed="true"] span { color: inherit; }
   .seg button { padding: 8px 16px; }
   #count { margin: 0; width: 100%; }
   .body { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 14px; padding-bottom: 64px; }
-  nav { position: sticky; top: 52px; z-index: 1; display: flex; gap: 6px; margin: 0 -16px; padding: 8px 16px; background: var(--bg); overflow-x: auto; scrollbar-width: none; }
+  nav { position: sticky; top: 116px; z-index: 1; display: flex; gap: 6px; margin: 0 -16px; padding: 8px 16px; background: var(--bg); overflow-x: auto; scrollbar-width: none; }
   nav button { width: auto; flex: none; align-items: center; background: var(--soft); border-radius: 999px; padding: 6px 14px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -144,6 +148,7 @@ const turn = {};
 for (const c of components) { const k = c.library + !c.image; c.turn = (turn[k] = (turn[k] || 0) + 1) + (c.image ? 0 : 1e6); }
 components.sort((a, b) => a.turn - b.turn);
 const libraries = D.libraries.map(l => ({ ...l, title: l.name, tier: l.pricing === "freemium" ? "free" : l.pricing, keywords: [...l.tags, ...l.stack, l.bestFor, D.libraryCategories[l.category]].join(" ") }));
+const root = document.documentElement;
 const state = { mode: "components", category: "", shown: 60 };
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const tierText = { free: "Free", pro: "Paid", paid: "Paid", freemium: "Free and paid", unknown: "Check price on site" };
@@ -200,8 +205,7 @@ function render() {
 }
 // After a filter change deep in the list, go back to the first result.
 function toResults() {
-  const find = document.querySelector(".find"), pinned = getComputedStyle(find).position === "sticky" ? find.offsetHeight : 0;
-  const top = document.querySelector(".body").offsetTop - document.querySelector("header").offsetHeight - pinned;
+  const top = document.querySelector(".body").offsetTop - parseFloat(getComputedStyle(root).scrollPaddingTop);
   if (scrollY > top) scrollTo(0, top);
 }
 const reset = () => { state.shown = 60; render(); toResults(); };
@@ -210,8 +214,11 @@ $("q").oninput = () => { clearTimeout(timer); timer = setTimeout(reset, 120); };
 $("lib").onchange = $("free").onchange = reset;
 $("more").onclick = () => { state.shown += 60; render(); };
 document.querySelectorAll("[data-mode]").forEach(b => (b.onclick = () => { state.mode = b.dataset.mode; state.category = ""; reset(); }));
+const shrink = () => root.style.setProperty("--y", Math.max(0, Math.min(scrollY, 44)));
+addEventListener("scroll", shrink, { passive: true });
+shrink();
 addEventListener("keydown", e => { if (e.key === "/" && !/INPUT|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $("q").focus(); } });
-const root = document.documentElement, isDark = () => getComputedStyle(root).colorScheme === "dark" || (!root.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+const isDark = () => getComputedStyle(root).colorScheme === "dark" || (!root.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
 const labelTheme = () => $("theme").setAttribute("aria-label", `Switch to ${isDark() ? "light" : "dark"} mode`);
 $("theme").onclick = () => { root.dataset.theme = isDark() ? "light" : "dark"; try { localStorage.setItem("ui-catalog-theme", root.dataset.theme); } catch {} labelTheme(); };
 labelTheme();

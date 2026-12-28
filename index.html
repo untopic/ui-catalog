@@ -32,10 +32,12 @@ header .wrap { display: flex; align-items: center; gap: 22px; height: 52px; }
 .name { font: inherit; font-weight: 500; margin: 0; white-space: nowrap; }
 .crumb { color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .spacer { flex: 1; }
-.pill { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px; border: 0; border-radius: 999px; background: var(--soft); color: var(--fg); white-space: nowrap; cursor: pointer; transition: background-color .12s ease-out; }
+.pill { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 14px; border: 0; border-radius: 999px; background: var(--soft); color: var(--fg); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .12s ease-out; }
 .pill:hover { background: var(--line); }
 .pill svg { width: 16px; height: 16px; }
-#theme { padding: 6px 10px; flex: none; }
+#theme { padding: 6px 10px; }
+header .pill { flex: none; }
+header .gh { margin-right: -12px; }
 
 /* search */
 .find { position: sticky; top: 52px; z-index: 2; background: var(--bg); }
@@ -93,6 +95,7 @@ nav [aria-pressed="true"] span { color: inherit; }
   .controls { gap: 10px 14px; }
   .pill, .switch, nav button { min-height: 44px; }
   #theme { padding: 6px 14px; }
+  .gh .lbl { display: none; }
   .pick::after { top: 16px; }
   .seg button { padding: 8px 16px; }
   #count { margin: 0; width: 100%; }
@@ -108,6 +111,7 @@ nav [aria-pressed="true"] span { color: inherit; }
   <h1 class="name">UI catalog</h1>
   <span class="crumb" id="crumb"></span>
   <span class="spacer"></span>
+  <a class="pill gh" href="https://github.com/untopic/ui-catalog" aria-label="Source code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="lbl">GitHub</span></a>
   <button class="pill" id="theme" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
 </div></header>
 <div class="wrap find"><div>

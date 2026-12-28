@@ -57,7 +57,9 @@ npm test
 
 If a site fails during `harvest`, its existing entries are kept. To add a library, follow the steps in [AGENTS.md](AGENTS.md#add-a-library). Check the site's terms before importing from it.
 
-## Credits and rights
+## Licence and credits
+
+The code in this repository is available under the [MIT License](LICENSE). That does not cover the third-party content and font described below.
 
 This catalog stores names, links, install commands, short descriptions and links to preview images. It holds no component code or copies of the images. Names and component descriptions come from each library and belong to their owners. Each library's own licence applies to its code. If you own a library listed here and want an entry changed or removed, open an issue.
 

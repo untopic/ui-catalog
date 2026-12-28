@@ -65,9 +65,9 @@ html { scroll-padding-top: 182px; }
 .switch input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); transition: transform .15s; }
 .switch input:checked { background: var(--fg); }
 .switch input:checked::after { transform: translateX(14px); }
-.name, #crumb, .gh, .controls, nav span { font-family: "Geist Comma", "Geist Mono", ui-monospace, Menlo, monospace; }
-.name, #crumb, .gh, .controls { font-size: 13px; text-transform: uppercase; }
-.controls :is(button, select) { line-height: 22.5px; text-transform: inherit; } /* keeps the row as tall as at 15px */
+.name, #crumb, .gh, .controls, nav { font-family: "Geist Comma", "Geist Mono", ui-monospace, Menlo, monospace; }
+.name, #crumb, .gh, .controls, nav { font-size: 13px; text-transform: uppercase; }
+:is(.controls, nav) :is(button, select) { line-height: 22.5px; text-transform: inherit; } /* keeps the rows as tall as at 15px */
 #count { margin: 0 0 0 auto; color: var(--mute); }
 
 /* categories and results */

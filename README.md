@@ -79,4 +79,4 @@ The code in this repository is available under the [MIT License](LICENSE). That 
 
 This catalog stores names, links, install commands, short descriptions and links to preview images. It holds no component code or copies of the images. Names and component descriptions come from each library and belong to their owners. Each library's own licence applies to its code. If you own a library listed here and want an entry changed or removed, open an issue.
 
-The page uses the [Geist](https://github.com/vercel/geist-font) typeface, under the [SIL Open Font License](fonts/OFL.txt).
+The page uses the [Geist and Geist Mono](https://github.com/vercel/geist-font) typefaces, under the [SIL Open Font License](fonts/OFL.txt).

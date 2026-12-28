@@ -2,17 +2,19 @@
 
 Find an existing UI component, effect or animation before you build one.
 
+**[Open the catalog](https://untopic.github.io/ui-catalog/)**
+
 One search covers 48 libraries and more than 5,400 components, from shadcn/ui and Magic UI to WebGPU shaders. Every entry has a description, a thumbnail, a link, and a free or paid label where the source says which. Many also have an install command you can copy.
 
 ![The catalog page: a large search field, filters, categories on the left and component cards with previews on the right](docs/screenshot.png)
 
 ## Use it
 
-There is nothing to install. Download or clone this repository, then pick one:
+There is nothing to install. Use the live site, or download or clone this repository for the rest:
 
 | You want to | Do this |
 |---|---|
-| Browse and search | Open `index.html` in a browser |
+| Browse and search | Open the [live site](https://untopic.github.io/ui-catalog/), or `index.html` in a browser |
 | Read the list of libraries | Open [CATALOG.md](CATALOG.md) |
 | Search from a terminal | Run the command below (needs Node 20 or later) |
 | Let a coding agent search | Point it at [AGENTS.md](AGENTS.md), or add the skill |

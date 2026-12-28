@@ -1,6 +1,6 @@
 ---
 name: find-ui-component
-description: Search the user's local catalog of UI component, effect and motion libraries (48 libraries, 5,400+ components) and recommend what to use, with links and install commands. Use when the user wants to find, compare or pick a UI component, block, animation, text effect, shader, background, cursor or scroll effect, transition, loader, AI chat element, theme or Figma kit, asks "is there a library for X", or is about to build a UI element that probably already exists.
+description: Search the user's local catalog of UI component, effect and motion libraries (46 libraries, 5,000+ components) and recommend what to use, with links and install commands. Use when the user wants to find, compare or pick a UI component, block, animation, text effect, shader, background, cursor or scroll effect, transition, loader, AI chat element, theme or Figma kit, asks "is there a library for X", or is about to build a UI element that probably already exists.
 ---
 
 # Find a UI component

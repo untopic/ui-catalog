@@ -4,7 +4,7 @@ Find an existing UI component, effect or animation before you build one.
 
 **[Open the catalog](https://untopic.github.io/ui-catalog/)**
 
-One search covers 48 libraries and more than 5,000 components, from shadcn/ui and Magic UI to WebGPU shaders. Every component has a thumbnail, a description and a link. About 3,300 are free, 1,900 are paid, and the rest say to check the price. About 4,300 have an install command.
+One search covers 46 libraries and more than 5,000 components, from shadcn/ui and Magic UI to WebGPU shaders. Every component has a thumbnail, a description and a link. About 3,200 are free, 1,900 are paid, and the rest say to check the price. About 4,300 have an install command.
 
 ![The catalog page: a large search field, filters, categories on the left and component cards with previews on the right](docs/screenshot.png)
 

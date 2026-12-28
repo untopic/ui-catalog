@@ -1,7 +1,7 @@
 // Rebuilds data/components.jsonl from the public registries and indexes named in data/libraries.json.
 // Usage: node scripts/harvest.mjs [library-id ...]   (no ids = all)
 import { existsSync, writeFileSync } from "node:fs";
-import { libraries, loadComponents, categorize, losses, root } from "./lib.mjs";
+import { libraries, loadComponents, categorize, losses, read, root } from "./lib.mjs";
 
 const UA = { "user-agent": "Mozilla/5.0 (compatible; ui-library-catalog)" };
 const get = async url => {
@@ -80,11 +80,6 @@ const adapters = {
   registry, links,
   sitemap: async (_, s) => fromUrls(locs(await get(s.url)).filter(u => new RegExp(s.match).test(u)), s),
   hrefs: async (_, s) => fromUrls([...(await get(s.url)).matchAll(/href="([^"#?]+)"/g)].map(m => m[1]).filter(h => new RegExp(s.match).test(h)).map(h => new URL(h, s.url).href), s),
-  gallery: async (_, s) => [...(await get(s.url)).matchAll(/<a href="(\/components\/[^"]+)" class="primary-link"[^>]*>([^<]+)<\/a>(.*?)<\/li>/gs)].map(m => {
-    const aka = plain(m[3].match(/italic">([^<]*)</)?.[1]);
-    return { slug: slugOf(m[1]), title: plain(m[2]), type: s.kind, url: new URL(m[1], s.url).href, tier: s.tier, aka,
-      description: plain(m[3].match(/body-text[^>]*>(.*?)<\/div>/s)?.[1]) };
-  }),
   daisyui: async (_, s) => [...(await get(s.url)).matchAll(/^### (.+)\n([^\n#[][^\n]*)\n\n\[[^\]]+\]\((https:\/\/daisyui\.com\/components\/[^)]+)\)/gm)].map(m => (
     { slug: slugOf(m[3]), title: plain(m[1]), type: "component", description: m[2], url: m[3], tier: s.tier })),
 };
@@ -138,7 +133,7 @@ const results = await Promise.all(libraries.filter(l => l.source).map(async lib 
     const rows = items.filter(x => !seen.has(x.slug) && seen.add(x.slug)).map(x => {
       const category = categorize({ ...x, fallback: lib.source.category });
       const description = short(x.description) || `${x.title} ${x.type === "reference" ? "reference page" : x.type === "collection" ? "collection" : x.type} from ${lib.name}.`;
-      return { id: `${lib.id}/${x.slug}`, title: x.title, library: lib.id, category, type: x.type, tier: x.tier ?? "unknown", description: x.aka ? `${description} Also called: ${x.aka}.` : description, url: x.url, ...(x.install && { install: x.install }), ...(x.image && { image: x.image }) };
+      return { id: `${lib.id}/${x.slug}`, title: x.title, library: lib.id, category, type: x.type, tier: x.tier ?? "unknown", description, url: x.url, ...(x.install && { install: x.install }), ...(x.image && { image: x.image }) };
     });
     console.log(`${lib.id.padEnd(20)} ${String(rows.length).padStart(5)}`);
     return rows;
@@ -151,16 +146,12 @@ const results = await Promise.all(libraries.filter(l => l.source).map(async lib 
 }));
 const rows = results.flat();
 
-// Standard components often ship without a description; reuse The Component Gallery's definition of the same thing.
+// Standard components often ship without a description; data/definitions.json has one for the common names.
 const key = s => s.toLowerCase().replace(/[^a-z]/g, "").replace(/s$/, "");
-const definitions = new Map();
-for (const g of rows.filter(r => r.library === "component-gallery")) {
-  const [text, aka = ""] = g.description.split(" Also called: ");
-  for (const n of [g.title, ...aka.split(",")]) if (key(n) && !definitions.has(key(n))) definitions.set(key(n), text);
-}
+const definitions = new Map(Object.entries(JSON.parse(read("data/definitions.json"))).flatMap(([names, text]) => names.split(",").map(n => [key(n), text])));
 for (const r of rows) {
   const name = libraries.find(l => l.id === r.library).name;
-  if (r.library !== "component-gallery" && r.description.endsWith(` from ${name}.`) && definitions.has(key(r.title))) r.description = definitions.get(key(r.title));
+  if (r.description.endsWith(` from ${name}.`)) r.description = definitions.get(key(r.title)) ?? r.description;
 }
 // Some libraries name preview images after the component, so the link follows from the page address: thumb is [pattern, replacement].
 for (const { id, thumb } of libraries) if (Array.isArray(thumb)) for (const r of rows) if (r.library === id) {

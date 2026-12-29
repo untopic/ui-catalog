@@ -75,7 +75,14 @@ html { scroll-padding-top: 182px; }
 
 /* categories and results */
 .body { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 40px; padding-top: 24px; padding-bottom: 96px; align-items: start; }
-nav { position: sticky; top: 206px; max-height: calc(100vh - 226px); overflow: auto; margin-left: -12px; }
+aside { position: sticky; top: 206px; max-height: calc(100vh - 286px + var(--y, 0) * 1px); overflow: auto; margin-left: -12px; display: flex; flex-direction: column; }
+nav { flex: 0 1 auto; min-height: 140px; padding-bottom: 28px; overflow: auto; mask: linear-gradient(#000 calc(100% - 36px), transparent); } /* the menu scrolls, so the skill below it stays in view; the fade shows there is more */
+.skill { flex: none; margin: 0 0 0 12px; padding: 16px 0 4px; border-top: 1px solid var(--line); }
+.skill h2, .skill p { font: 400 13px/1.55 "Geist Mono", ui-monospace, Menlo, monospace; margin: 0 0 6px; }
+.skill h2 { text-transform: uppercase; }
+.skill p { color: var(--mute); }
+.skill p a { color: var(--fg); text-underline-offset: 3px; }
+.skill p a:hover { color: var(--hover); }
 nav button { display: flex; justify-content: space-between; gap: 14px; width: 100%; padding: 7px 12px; border: 0; border-radius: 12px; background: none; text-align: left; cursor: pointer; }
 nav button:hover { background: var(--soft); }
 nav button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
@@ -86,7 +93,7 @@ nav [aria-pressed="true"] span { color: inherit; }
 .row { display: flex; flex-direction: column; align-items: flex-start; }
 .foot { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .tags { display: contents; list-style: none; }
-.tags li, .row .copy { padding: 2px 9px; font: 400 11px/20px "Geist Mono", ui-monospace, Menlo, monospace; letter-spacing: .02em; text-transform: uppercase; }
+.tags li, .pill.copy { padding: 2px 9px; font: 400 11px/20px "Geist Mono", ui-monospace, Menlo, monospace; letter-spacing: .02em; text-transform: uppercase; }
 .tags li { border: 1px solid var(--line); border-radius: 999px; color: var(--mute); }
 .thumb { display: block; position: relative; color: var(--mute); width: 100%; aspect-ratio: 40 / 21; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--soft); transition: border-color .12s ease-out; }
 .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -97,7 +104,7 @@ nav [aria-pressed="true"] span { color: inherit; }
 .row p { font: 400 13px/1.55 "Geist Mono", ui-monospace, Menlo, monospace; margin: 0 0 6px; max-width: 56ch; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
 .row .best { display: block; position: relative; margin: 10px 0; padding: 8px 12px; border-radius: 8px; background: var(--soft); color: light-dark(#55555c, #a9a9b0); }
 .best::before { content: ""; content: "" / "Best for: "; position: absolute; } /* nothing to see: the text after the slash is for screen readers */
-.row .copy { position: relative; min-height: 0; border: 1px solid transparent; }
+.pill.copy { position: relative; min-height: 0; border: 1px solid transparent; }
 .copy::after { content: ""; position: absolute; inset: -10px -3px; } /* tag sized, but still easy to tap */
 
 @media (max-width: 760px) {
@@ -118,7 +125,9 @@ nav [aria-pressed="true"] span { color: inherit; }
   .seg button { padding: 8px 16px; }
   #count { margin: 0; width: 100%; }
   .body { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 14px; padding-bottom: 64px; }
-  nav { position: sticky; top: 116px; z-index: 1; display: flex; gap: 6px; margin: 0 -16px; padding: 8px 16px; background: var(--bg); overflow-x: auto; scrollbar-width: none; }
+  aside { display: contents; }
+  .skill { display: none; } /* no terminal on a phone, and it would push the results down */
+  nav { min-height: 0; mask: none; position: sticky; top: 116px; z-index: 1; display: flex; gap: 6px; margin: 0 -16px; padding: 8px 16px; background: var(--bg); overflow-x: auto; scrollbar-width: none; }
   nav button { width: auto; flex: none; align-items: center; background: var(--soft); border-radius: 999px; padding: 6px 14px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -149,7 +158,14 @@ nav [aria-pressed="true"] span { color: inherit; }
   </div>
 </div></div>
 <div class="wrap body">
-  <nav id="cats" aria-label="Categories"></nav>
+  <aside>
+    <nav id="cats" aria-label="Categories"></nav>
+    <section class="skill" aria-labelledby="skill">
+      <h2 id="skill">Agent skill</h2>
+      <p>Search this catalog from Claude Code. Copy the command, run it in a terminal, then ask for a component. <a href="https://github.com/untopic/ui-catalog#use-it-with-a-coding-agent" target="_blank" rel="noreferrer">Other agents</a></p>
+      <div class="foot"><a class="pill copy" href="https://github.com/untopic/ui-catalog/blob/main/skills/find-ui-component/SKILL.md" target="_blank" rel="noreferrer">View skill</a></div>
+    </section>
+  </aside>
   <main><ul id="list"></ul><div id="end"></div></main>
 </div>
 <script src="search.js"></script>
@@ -178,6 +194,15 @@ function thumb(x) {
   else draw();
   return box;
 }
+function copyButton(command, name) {
+  const b = el("button", { className: "pill copy", textContent: "Copy install", title: command });
+  b.setAttribute("aria-label", `Copy install command for ${name}`);
+  b.onclick = async () => {
+    try { await navigator.clipboard.writeText(command); b.textContent = "Copied"; } catch { prompt("Copy this command:", command); }
+    setTimeout(() => (b.textContent = "Copy install"), 1500);
+  };
+  return b;
+}
 function row(x) {
   const isLib = state.mode === "libraries";
   const tags = isLib ? [D.libraryCategories[x.category], tierText[x.pricing], ...x.stack] : [byId[x.library].name, D.componentCategories[x.category], tierText[x.tier]];
@@ -186,15 +211,7 @@ function row(x) {
   if (isLib) li.append(el("p", { className: "best", title: "Best for", textContent: x.bestFor.replace(/\.?$/, ".") }));
   const foot = el("div", { className: "foot" }, el("ul", { className: "tags" }, ...tags.filter(Boolean).map(t => el("li", { textContent: t }))));
   li.append(foot);
-  if (x.install && x.tier !== "pro") {
-    const b = el("button", { className: "pill copy", textContent: "Copy install", title: x.install });
-    b.setAttribute("aria-label", `Copy install command for ${x.title}`);
-    b.onclick = async () => {
-      try { await navigator.clipboard.writeText(x.install); b.textContent = "Copied"; } catch { prompt("Copy this command:", x.install); }
-      setTimeout(() => (b.textContent = "Copy install"), 1500);
-    };
-    foot.append(b);
-  }
+  if (x.install && x.tier !== "pro") foot.append(copyButton(x.install, x.title));
   return li;
 }
 // Adds the next 60 results shortly before the end of the list comes into view.
@@ -246,6 +263,7 @@ const isDark = () => getComputedStyle(root).colorScheme === "dark" || (!root.dat
 const labelTheme = () => $("theme").setAttribute("aria-label", `Switch to ${isDark() ? "light" : "dark"} mode`);
 $("theme").onclick = () => { root.dataset.theme = isDark() ? "light" : "dark"; try { localStorage.setItem("ui-catalog-theme", root.dataset.theme); } catch {} labelTheme(); };
 labelTheme();
+document.querySelector(".skill .foot").prepend(copyButton("curl -fsSL --create-dirs -o ~/.claude/skills/find-ui-component/SKILL.md https://untopic.github.io/ui-catalog/skills/find-ui-component/SKILL.md", "the agent skill"));
 $("crumb").textContent = `${D.libraries.length} libraries | ${D.components.length.toLocaleString("en")} components`;
 render();
 </script>

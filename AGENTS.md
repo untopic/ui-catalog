@@ -11,6 +11,8 @@ node scripts/search.mjs "webgpu shaders" --libraries
 node scripts/search.mjs --help
 ```
 
+Without a copy of this repository, use `npx -y github:untopic/ui-catalog` in place of `node scripts/search.mjs`.
+
 Add `--json` for structured output. Without Node, grep `data/components.jsonl`: one JSON object per line.
 
 ## Files
@@ -21,6 +23,7 @@ Add `--json` for structured output. Without Node, grep `data/components.jsonl`: 
 | `data/components.jsonl` | Imported components | No, run `npm run harvest`. A monthly GitHub job also does |
 | `data/definitions.json` | Our own description for common components that come without one | Yes |
 | `CATALOG.md`, `data/site-data.js` | Generated from the two files above | No, run `npm run build` |
+| `llms.txt` | What the live site tells visiting agents | Yes |
 | `thumbs.js` | Lucide icon for each component category, used when there is no preview image | Yes |
 | `search.js` | Search ranking, shared by the command line and `index.html` | Yes |
 | `scripts/lib.mjs` | Component categories and their matching rules | Yes |

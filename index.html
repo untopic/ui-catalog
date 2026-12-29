@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>UI catalog</title>
+<link rel="alternate" type="text/plain" href="llms.txt" title="For AI agents">
 <script>
 // apply the saved theme before first paint
 try { const t = localStorage.getItem("ui-catalog-theme"); if (t) document.documentElement.dataset.theme = t; } catch {}
@@ -124,6 +125,7 @@ nav [aria-pressed="true"] span { color: inherit; }
 </style>
 </head>
 <body>
+<noscript>This page needs JavaScript. Without it, read the <a href="CATALOG.md">list of libraries</a>. AI agents: start with <a href="llms.txt">llms.txt</a>.</noscript>
 <header><div class="wrap">
   <h1 class="name">UI catalog</h1>
   <span class="crumb" id="crumb"></span>

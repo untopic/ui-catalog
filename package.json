@@ -1,9 +1,12 @@
 {
   "name": "ui-catalog",
+  "version": "1.0.0",
   "private": true,
   "license": "MIT",
   "type": "module",
   "engines": { "node": ">=20" },
+  "bin": "scripts/search.mjs",
+  "files": ["scripts/search.mjs", "scripts/lib.mjs", "search.js", "data/components.jsonl", "data/libraries.json"],
   "scripts": {
     "search": "node scripts/search.mjs",
     "harvest": "node scripts/harvest.mjs",

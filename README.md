@@ -12,7 +12,7 @@ One search covers 46 libraries and more than 5,000 components, from shadcn/ui an
 
 The [live site](https://untopic.github.io/ui-catalog/) needs no setup. Press `/` to jump to the search, then filter by category, library or free only. More results load as you scroll.
 
-To use it offline, from a terminal or with a coding agent, download it:
+To use it offline, download it:
 
 ```bash
 git clone https://github.com/untopic/ui-catalog.git "$HOME/Claude/UI catalog"
@@ -25,7 +25,7 @@ There are no packages to install.
 | Browse and search offline | Open `index.html` in a browser |
 | Read the list of libraries | Open [CATALOG.md](CATALOG.md) |
 | Search from a terminal | Run the command below (needs Node 20 or later) |
-| Let a coding agent search | Point it at [AGENTS.md](AGENTS.md), or add the skill |
+| Let a coding agent search | See [Use it with a coding agent](#use-it-with-a-coding-agent) |
 
 ```bash
 node scripts/search.mjs "text reveal on scroll" --free
@@ -46,15 +46,23 @@ Twelve libraries are listed as a link only. For ReUI, shadcn.io, Annnimate, Live
 
 Component entries are refreshed on the 1st of each month. Check the linked page for the current price, licence and install steps.
 
-## Add the skill to Claude Code
+## Use it with a coding agent
 
-From the repository folder:
+Any agent that can run commands can search the catalog without downloading it first (needs Node 20 or later):
 
 ```bash
-mkdir -p ~/.claude/skills && ln -s "$PWD/skills/find-ui-component" ~/.claude/skills/
+npx -y github:untopic/ui-catalog "text reveal on scroll" --free
 ```
 
-Then ask Claude Code for something like "find me a free text reveal animation". The skill expects the catalog at `~/Claude/UI catalog`, as in the command above. If yours is somewhere else, change that path in [SKILL.md](skills/find-ui-component/SKILL.md).
+To add the skill to Claude Code:
+
+```bash
+curl -fsSL --create-dirs -o ~/.claude/skills/find-ui-component/SKILL.md https://untopic.github.io/ui-catalog/skills/find-ui-component/SKILL.md
+```
+
+Then ask for something like "find me a free text reveal animation". The skill searches your copy in `~/Claude/UI catalog` if you have one, and uses the command above if not.
+
+Agents that visit the site can start at [llms.txt](https://untopic.github.io/ui-catalog/llms.txt).
 
 ## Update or add a library
 

@@ -1,11 +1,16 @@
 ---
 name: find-ui-component
-description: Search the user's local catalog of UI component, effect and motion libraries (46 libraries, 5,000+ components) and recommend what to use, with links and install commands. Use when the user wants to find, compare or pick a UI component, block, animation, text effect, shader, background, cursor or scroll effect, transition, loader, AI chat element, theme or Figma kit, asks "is there a library for X", or is about to build a UI element that probably already exists.
+description: Search a catalog of UI component, effect and motion libraries (46 libraries, 5,000+ components) and recommend what to use, with links and install commands. Use when the user wants to find, compare or pick a UI component, block, animation, text effect, shader, background, cursor or scroll effect, transition, loader, AI chat element, theme or Figma kit, asks "is there a library for X", or is about to build a UI element that probably already exists.
 ---
 
 # Find a UI component
 
-The catalog is at `~/Claude/UI catalog`. If that folder is missing, say so instead of answering from memory as if it came from the catalog.
+Search it with one of these. Both take the same options:
+
+- If `~/Claude/UI catalog` exists: `node "$HOME/Claude/UI catalog/scripts/search.mjs"`
+- Otherwise: `npx -y github:untopic/ui-catalog` (needs Node 20 or later, and internet access)
+
+If neither works, say so instead of answering from memory as if it came from the catalog.
 
 ## Steps
 
@@ -14,7 +19,7 @@ The catalog is at `~/Claude/UI catalog`. If that folder is missing, say so inste
 2. **Search.** Describe the look or behaviour in two to four words:
 
    ```bash
-   node "$HOME/Claude/UI catalog/scripts/search.mjs" "image trail cursor" --free
+   npx -y github:untopic/ui-catalog "image trail cursor" --free
    ```
 
    Useful options: `--library <id>`, `--category <id>`, `--libraries` (search whole libraries), `--all` (more than 3 results per library), `--json`, `--help`.
@@ -36,6 +41,6 @@ The catalog is at `~/Claude/UI catalog`. If that folder is missing, say so inste
 
 ## Browse instead of search
 
-- `~/Claude/UI catalog/CATALOG.md`: every library by category, and which libraries are strongest for each need.
-- `~/Claude/UI catalog/index.html`: the same catalog as a page, for the user to browse.
-- To add a library or refresh the data, follow `~/Claude/UI catalog/AGENTS.md`.
+- [CATALOG.md](https://untopic.github.io/ui-catalog/CATALOG.md): every library by category, and which libraries are strongest for each need.
+- [The site](https://untopic.github.io/ui-catalog/): the same catalog as a page, for the user to browse.
+- To add a library or refresh the data, follow `AGENTS.md` in a copy of the [repository](https://github.com/untopic/ui-catalog).

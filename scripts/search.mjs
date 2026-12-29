@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // Usage: node scripts/search.mjs "<what you need>" [options]    Run with --help for the options.
 import { parseArgs } from "node:util";
 import { libraries, loadComponents, withKeywords, search, COMPONENT_CATEGORIES } from "./lib.mjs";
@@ -6,6 +7,8 @@ const HELP = `Search the UI library catalog.
 
   node scripts/search.mjs "text reveal on scroll" --free
   node scripts/search.mjs "react aria" --libraries
+
+Without a copy of the repository, replace "node scripts/search.mjs" with "npx -y github:untopic/ui-catalog".
 
 Options
   --library <id>      only this library (ids: --libraries with no query)

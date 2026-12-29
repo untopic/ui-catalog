@@ -114,11 +114,11 @@ nav [aria-pressed="true"] span { color: inherit; }
 .pill.copy { position: relative; min-height: 0; border: 1px solid transparent; }
 .copy::after { content: ""; position: absolute; inset: -10px -3px; } /* tag sized, but still easy to tap */
 
-@media (max-width: 1280px) {
-  .controls { column-gap: 14px; }
+@media (max-width: 1230px) {
+  .controls { column-gap: 12px; }
   #count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* no room; the All category shows the same number */
 }
-@media (max-width: 1080px) { /* below this the filters need a second row */
+@media (max-width: 1020px) { /* below this the filters need a second row */
   .wrap { padding: 0 16px; }
   .crumb { flex: 1; }
   .spacer { display: none; }
@@ -169,7 +169,7 @@ nav [aria-pressed="true"] span { color: inherit; }
     </span>
     <span class="pick"><select class="pill" id="fw" aria-label="Framework"></select><span aria-hidden="true"></span></span>
     <span class="pick" id="pick"><select class="pill" id="lib" aria-label="Library"><option value="">All libraries</option></select><span aria-hidden="true"></span></span>
-    <span class="pick" id="moves"><select class="pill" id="motion" aria-label="Motion or static"><option value="">Motion &amp; static</option><option value="motion">Motion</option><option value="static">Static</option></select><span aria-hidden="true"></span></span>
+    <span class="pick" id="moves"><select class="pill" id="motion" aria-label="Motion or static"><option value="">All types</option><option value="motion">Motion</option><option value="static">Static</option></select><span aria-hidden="true"></span></span>
     <label class="switch"><input id="free" type="checkbox"> Free only</label>
     <p id="count" role="status"></p>
     <span class="pick" id="order"><select class="pill" id="sort" aria-label="Sort by"><option value="recent">Most recent</option><option value="name">A–Z</option></select><span aria-hidden="true"></span></span>

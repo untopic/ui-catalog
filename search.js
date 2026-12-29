@@ -24,7 +24,7 @@ globalThis.CatalogSearch = (() => {
   }
 
   // items need: title, description, keywords (string), frameworks (list). Returns items ordered by relevance.
-  function search(items, query, { category, library, framework, free, limit = Infinity, perLibrary = Infinity } = {}) {
+  function search(items, query, { category, library, framework, motion, free, limit = Infinity, perLibrary = Infinity } = {}) {
     const all = words(query), terms = all.filter(w => !STOP.has(w));
     const q = (terms.length ? terms : all);
     const phrase = q.join(" ");
@@ -33,6 +33,7 @@ globalThis.CatalogSearch = (() => {
       if (category && it.category !== category) continue;
       if (library && it.library !== library) continue;
       if (framework && !it.frameworks.includes(framework)) continue;
+      if (motion !== undefined && !!it.motion !== motion) continue; // true: only motion, false: only static
       if (free && it.tier !== "free") continue;
       const ix = it._ix ??= { t: words(it.title), k: words(it.keywords), d: words(it.description) };
       let score = 0, hit = 0;

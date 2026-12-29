@@ -31,7 +31,7 @@ Add `--json` for structured output. Without Node, grep `data/components.jsonl`: 
 
 ## Component fields
 
-`id` (`library/slug`), `title`, `library`, `category`, `type` (component, block, variant, hook, theme, example, reference, collection), `tier`, `description`, `url`, and `install` and `image` when known. `image` links to the preview on the library's own site.
+`id` (`library/slug`), `title`, `library`, `category`, `type` (component, block, variant, hook, theme, example, reference, collection), `tier`, `description`, `url`, and `install`, `image`, `motion` and `added` when known. `motion: true` means it probably moves, judged by `isMotion` in `scripts/lib.mjs` from its packages and text, or from `motion` on the library. `added` is the day the component first appeared here, kept since 29 December 2026. `image` links to the preview on the library's own site.
 
 - `tier: free` can be used without paying. `pro` needs a licence, and its install command fails without one. `unknown` means the source did not say: check the page.
 - `--framework` uses the library's `stack`. Where a library's components differ, `componentFrameworks` in `data/libraries.json` maps id patterns to frameworks, and the first match wins. `html` means no framework is needed, so those also work in a Vue or Svelte project.

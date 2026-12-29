@@ -50,10 +50,29 @@ export function categorize(item) {
   return item.fallback ?? "other";
 }
 
+// Whether a component moves: it installs an animation package or keyframes, its text says so, or "motion" is set on a library where everything does.
+// This is a judgement from that evidence, not a fact from the library.
+const MOTION_PACKAGES = /^(motion|framer-motion|gsap|@gsap\/|@?react-spring|animejs|lenis|three|@react-three\/|ogl|lottie|@lottiefiles\/|@paper-design\/shaders|@number-flow\/|@rive-app\/)/;
+const MOTION_WORDS = /animat|\bmotion|transitions?\b|\bmorph|parallax|marquee|shimmer|typewriter|\breveals? (on|as|when|while)|particle|\bfad(e|ing)|\bflip|\bspin|\bpuls|\bglow|\bripple|scrambl|wobbl|bounc|\btilt|\bticker|kinetic|confetti|\bbeam|shader|webgl|webgpu|\bgpu\b/i;
+export function isMotion({ title, description, type, category, dependencies = [], css, cssVars }, library) {
+  if (["theme", "hook", "reference"].includes(type) || category === "sound") return false;
+  return !!library.motion || dependencies.some(d => MOTION_PACKAGES.test(d)) || /keyframes|"animate-/.test(JSON.stringify([css, cssVars]))
+    || /\breveal/i.test(title) || MOTION_WORDS.test(`${title} ${description}`);
+}
+
 // Adds the frameworks and search keywords that come from the component's library.
 export function withKeywords(components) {
   const byId = Object.fromEntries(libraries.map(l => [l.id, l]));
   return components.map(c => ({ ...c, frameworks: frameworks(byId[c.library], c.id), keywords: `${COMPONENT_CATEGORIES[c.category][0]} ${byId[c.library].name} ${byId[c.library].stack.join(" ")}` }));
+}
+
+// Gives each row "added", the day we first saw it. Rows from before we kept dates have none.
+export function addDates(rows, before, today) {
+  const old = new Map(before.map(r => [r.id, r]));
+  return rows.map(r => {
+    const { added } = old.get(r.id) ?? { added: today };
+    return added ? { ...r, added } : r;
+  });
 }
 
 // What a new import of one library lost compared with the last one, as "name before → after". Empty means it looks normal.

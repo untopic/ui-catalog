@@ -22,7 +22,7 @@ If neither works, say so instead of answering from memory as if it came from the
    npx -y github:untopic/ui-catalog "image trail cursor" --free
    ```
 
-   Useful options: `--framework <id>` (react, vue, svelte, react-native and others; `html` needs no framework and works with any of them), `--library <id>`, `--category <id>`, `--libraries` (search whole libraries), `--all` (more than 3 results per library), `--json`, `--help`.
+   Useful options: `--framework <id>` (react, vue, svelte, react-native and others; `html` needs no framework and works with any of them), `--motion` or `--static`, `--library <id>`, `--category <id>`, `--libraries` (search whole libraries), `--all` (more than 3 results per library), `--json`, `--help`.
 
    If results are weak, try another name for the same thing (ticker or marquee, sheet or drawer), then fewer words, then drop `--free`.
 

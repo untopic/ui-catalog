@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import "./thumbs.js";
-import { libraries, loadComponents, withKeywords, search, losses, LIBRARY_CATEGORIES, COMPONENT_CATEGORIES } from "./scripts/lib.mjs";
+import { libraries, loadComponents, withKeywords, search, losses, addDates, isMotion, LIBRARY_CATEGORIES, COMPONENT_CATEGORIES } from "./scripts/lib.mjs";
 
 const components = loadComponents(), indexed = withKeywords(components);
 const cli = (...a) => spawnSync(process.execPath, ["scripts/search.mjs", ...a], { encoding: "utf8", cwd: import.meta.dirname });
@@ -25,6 +25,7 @@ test("components are complete, unique and belong to a library", () => {
     assert.ok(ids.has(c.library) && COMPONENT_CATEGORIES[c.category], c.id);
     assert.ok(["free", "pro", "unknown"].includes(c.tier), c.id);
     assert.ok(!c.image || c.image.startsWith("https://"), c.id);
+    assert.ok(!c.added || /^\d{4}-\d\d-\d\d$/.test(c.added), c.id);
     assert.ok(THUMBS[c.category], `${c.category} has no icon`);
   }
   for (const l of libraries.filter(l => l.source)) assert.ok(components.some(c => c.library === l.id), `${l.id} has a source but no components`);
@@ -38,6 +39,17 @@ test("an import that loses too much is rejected", () => {
   assert.deepEqual(losses([], rows), []);
 });
 
+test("only new components get today's date", () => {
+  const rows = ["a", "b", "c"].map(id => ({ id }));
+  assert.deepEqual(addDates(rows, [{ id: "a" }, { id: "b", added: "2026-05-05" }], "2027-01-01").map(r => r.added), [undefined, "2026-05-05", "2027-01-01"]);
+});
+
+test("motion is judged from packages, text or the library", () => {
+  const is = (x, lib = {}) => isMotion({ title: "Card", description: "A box.", type: "component", category: "cards", ...x }, lib);
+  assert.ok(is({ dependencies: ["motion@^12"] }) && is({ description: "Text that fades in." , title: "Fade" }) && is({}, { motion: true }) && is({ cssVars: { theme: { "animate-x": "x 1s" } } }));
+  assert.ok(!is({}) && !is({ dependencies: ["lucide-react"] }) && !is({ category: "sound" }, { motion: true }) && !is({ title: "Skeuomorphic switch" }));
+});
+
 test("search ranks, filters and falls back", () => {
   assert.match(search(indexed, "kanban")[0].title, /kanban/i);
   assert.ok(search(indexed, "modal").some(c => /dialog/i.test(c.title)), "synonyms");
@@ -46,6 +58,7 @@ test("search ranks, filters and falls back", () => {
   for (const framework of ["react", "vue", "svelte", "react-native", "swiftui", "html"]) assert.ok(search(indexed, "", { framework }).every(c => c.frameworks.includes(framework)) && search(indexed, "", { framework }).length, framework);
   assert.deepEqual(indexed.find(c => c.id === "heroui/button-native").frameworks, ["react-native"]);
   assert.deepEqual(indexed.find(c => c.id === "heroui/button").frameworks, ["react"]);
+  for (const motion of [true, false]) assert.ok(search(indexed, "button", { motion }).length && search(indexed, "button", { motion }).every(c => !!c.motion === motion));
   assert.ok(search(indexed, "kanban zzzunknown").length > 0, "partial match");
   assert.equal(search(indexed, "zzzunknown").length, 0);
   assert.ok(Math.max(...Object.values(search(indexed, "button", { perLibrary: 3 }).reduce((m, c) => ((m[c.library] = (m[c.library] || 0) + 1), m), {}))) <= 3);
@@ -56,5 +69,5 @@ test("command line returns JSON and rejects bad input", () => {
   assert.equal(out.length, 2);
   assert.ok(out[0].url && !("_ix" in out[0]));
   assert.equal(JSON.parse(cli("shader", "--libraries", "--json").stdout).some(l => l.id === "vgpu"), true);
-  for (const bad of [["x", "--library", "nope"], ["x", "--category", "nope"], ["x", "--framework", "nope"], ["x", "--limit", "0"], ["x", "--nope"]]) assert.equal(cli(...bad).status, 2, bad.join(" "));
+  for (const bad of [["x", "--library", "nope"], ["x", "--category", "nope"], ["x", "--framework", "nope"], ["x", "--motion", "--static"], ["x", "--limit", "0"], ["x", "--nope"]]) assert.equal(cli(...bad).status, 2, bad.join(" "));
 });

@@ -10,7 +10,7 @@ One search covers 46 libraries and more than 5,000 components, from shadcn/ui an
 
 ## Use it
 
-The [live site](https://untopic.github.io/ui-catalog/) needs no setup. Press `/` to jump to the search, then filter by category, framework, library or free only. More results load as you scroll.
+The [live site](https://untopic.github.io/ui-catalog/) needs no setup. Press `/` to jump to the search, then filter by category, framework, library, motion or free only, and choose how to sort. More results load as you scroll.
 
 To use it offline, download it:
 
@@ -31,7 +31,7 @@ There are no packages to install.
 node scripts/search.mjs "text reveal on scroll" --free
 ```
 
-Add `--framework vue` to filter by framework, `--libraries` to search whole libraries, `--library <id>` to stay inside one, `--json` for structured output, or `--help` for everything else.
+Add `--framework vue` to filter by framework, `--motion` or `--static` for how it behaves, `--libraries` to search whole libraries, `--library <id>` to stay inside one, `--json` for structured output, or `--help` for everything else.
 
 ## What's inside
 

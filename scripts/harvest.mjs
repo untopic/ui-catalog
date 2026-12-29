@@ -1,7 +1,7 @@
 // Rebuilds data/components.jsonl from the public registries and indexes named in data/libraries.json.
 // Usage: node scripts/harvest.mjs [library-id ...]   (no ids = all)
 import { existsSync, writeFileSync } from "node:fs";
-import { libraries, loadComponents, categorize, losses, read, root } from "./lib.mjs";
+import { libraries, loadComponents, categorize, losses, isMotion, addDates, read, root } from "./lib.mjs";
 
 const UA = { "user-agent": "Mozilla/5.0 (compatible; ui-library-catalog)" };
 const get = async url => {
@@ -50,7 +50,7 @@ async function registry(lib, s) {
     const tier = s.tier ?? x.tier ?? x.meta?.tier ?? (s.proBlocks ? (x.kind === "block" && !variant ? "pro" : "free") : null);
     const type = variant ? "variant" : { hook: "hook", block: "block", theme: "theme", style: "theme" }[x.kind] ?? "component";
     return { slug: x.name, title: variant && !x.title ? `${titled(cat ?? "")}: ${plain(x.description) || x.name}` : title,
-      type, hint: cat, description: x.description, url: page ?? lib.url, install: s.install.replace("{name}", x.name), tier };
+      type, hint: cat, dependencies: x.dependencies, css: x.css, cssVars: x.cssVars, description: x.description, url: page ?? lib.url, install: s.install.replace("{name}", x.name), tier };
   });
 }
 
@@ -133,10 +133,10 @@ const results = await Promise.all(libraries.filter(l => l.source).map(async lib 
     const rows = items.filter(x => !seen.has(x.slug) && seen.add(x.slug)).map(x => {
       const category = categorize({ ...x, fallback: lib.source.category });
       const description = short(x.description) || `${x.title} ${x.type === "reference" ? "reference page" : x.type === "collection" ? "collection" : x.type} from ${lib.name}.`;
-      return { id: `${lib.id}/${x.slug}`, title: x.title, library: lib.id, category, type: x.type, tier: x.tier ?? "unknown", description, url: x.url, ...(x.install && { install: x.install }), ...(x.image && { image: x.image }) };
+      return { id: `${lib.id}/${x.slug}`, title: x.title, library: lib.id, category, type: x.type, tier: x.tier ?? "unknown", description, url: x.url, ...(isMotion({ ...x, description, category }, lib) && { motion: true }), ...(x.install && { install: x.install }), ...(x.image && { image: x.image }) };
     });
     console.log(`${lib.id.padEnd(20)} ${String(rows.length).padStart(5)}`);
-    return rows;
+    return addDates(rows, kept, new Date().toISOString().slice(0, 10));
   } catch (e) {
     // Keep the last good copy so one broken site never empties its part of the catalog.
     console.error(`${lib.id.padEnd(20)} FAILED, kept ${kept.length} existing: ${e.message}`);

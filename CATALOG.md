@@ -213,7 +213,7 @@ React components and runtimes for building AI chat, covering streaming, tool cal
 
 - **Best for:** A production chat interface wired to a real model
 - **Pricing:** freemium. Licence: Open source
-- **Stack:** react, react-native, typescript
+- **Stack:** react, vue, svelte, solid, react-native, typescript
 - **Tags:** ai-chat, streaming, tool-calls, runtime, headless
 - **Id:** `assistant-ui`, 189 components indexed
 - **Agent docs:** https://www.assistant-ui.com/llms.txt
@@ -431,7 +431,7 @@ The everyday interface transitions, such as modals, dropdowns, toasts, tabs and 
 
 - **Best for:** Correct, restrained product UI motion
 - **Pricing:** freemium
-- **Stack:** css, react
+- **Stack:** html, css, react
 - **Tags:** css, motion-tokens, reduced-motion, agent-skill
 - **Id:** `transitions-dev`, 66 components indexed
 - **Agent docs:** https://transitions.dev/llms.txt
@@ -510,7 +510,7 @@ Visual theme editor for shadcn/ui: adjust colours, type and radius, preview the 
 
 - **Best for:** Making shadcn/ui stop looking like the default
 - **Pricing:** freemium
-- **Stack:** shadcn, tailwind, css
+- **Stack:** react, shadcn, tailwind, css
 - **Tags:** themes, tokens, editor, tool
 - **Id:** `tweakcn`, 36 components indexed
 

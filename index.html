@@ -71,7 +71,7 @@ html { scroll-padding-top: 182px; }
 .name, #crumb, .gh, .controls, nav { font-family: "Geist Comma", "Geist Mono", ui-monospace, Menlo, monospace; }
 .name, #crumb, .gh, .controls, nav { font-size: 13px; text-transform: uppercase; }
 :is(.controls, nav) :is(button, select) { line-height: 22.5px; text-transform: inherit; } /* keeps the rows as tall as at 15px */
-#count { margin: 0 0 0 auto; color: var(--mute); }
+#count { flex: 1 1 130px; margin: 0; text-align: right; color: var(--mute); }
 
 /* categories and results */
 .body { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 40px; padding-top: 24px; padding-bottom: 96px; align-items: start; }
@@ -107,7 +107,7 @@ nav [aria-pressed="true"] span { color: inherit; }
 .pill.copy { position: relative; min-height: 0; border: 1px solid transparent; }
 .copy::after { content: ""; position: absolute; inset: -10px -3px; } /* tag sized, but still easy to tap */
 
-@media (max-width: 760px) {
+@media (max-width: 920px) { /* below this the filters need a second row */
   .wrap { padding: 0 16px; }
   .crumb { flex: 1; }
   .spacer { display: none; }
@@ -123,7 +123,6 @@ nav [aria-pressed="true"] span { color: inherit; }
   .gh .lbl { display: none; }
   .pick::after { top: 16px; }
   .seg button { padding: 8px 16px; }
-  #count { margin: 0; width: 100%; }
   .body { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 14px; padding-bottom: 64px; }
   aside { display: contents; }
   .skill { display: none; } /* no terminal on a phone, and it would push the results down */
@@ -152,6 +151,7 @@ nav [aria-pressed="true"] span { color: inherit; }
       <button type="button" data-mode="components" aria-pressed="true">Components</button>
       <button type="button" data-mode="libraries" aria-pressed="false">Libraries</button>
     </span>
+    <span class="pick"><select class="pill" id="fw" aria-label="Framework"></select></span>
     <span class="pick" id="pick"><select class="pill" id="lib" aria-label="Library"><option value="">All libraries</option></select></span>
     <label class="switch"><input id="free" type="checkbox"> Free only</label>
     <p id="count" role="status"></p>
@@ -168,23 +168,31 @@ nav [aria-pressed="true"] span { color: inherit; }
   </aside>
   <main><ul id="list"></ul><div id="end"></div></main>
 </div>
-<script src="search.js"></script>
-<script src="thumbs.js?v=2"></script><!-- raise v when thumbs.js changes, so no browser pairs this page with an old copy -->
-<script src="data/site-data.js"></script>
+<script src="search.js?v=2"></script>
+<script src="thumbs.js?v=2"></script><!-- raise v when one of these files changes, so no browser pairs this page with an old copy -->
+<script src="data/site-data.js?v=2"></script>
 <script>
 const $ = id => document.getElementById(id), D = CATALOG, byId = Object.fromEntries(D.libraries.map(l => [l.id, l]));
-const components = D.components.map(c => ({ ...c, keywords: `${D.componentCategories[c.category]} ${byId[c.library].name} ${byId[c.library].stack.join(" ")}` }));
+const components = D.components.map(c => ({ ...c, frameworks: CatalogSearch.frameworks(byId[c.library], c.id), keywords: `${D.componentCategories[c.category]} ${byId[c.library].name} ${byId[c.library].stack.join(" ")}` }));
 // Browse order: real previews first, taking one from each library in turn. Search relevance still comes first.
 const turn = {};
 for (const c of components) { const k = c.library + !c.image; c.turn = (turn[k] = (turn[k] || 0) + 1) + (c.image ? 0 : 1e6); }
 components.sort((a, b) => a.turn - b.turn);
-const libraries = D.libraries.map(l => ({ ...l, title: l.name, tier: l.pricing === "freemium" ? "free" : l.pricing, keywords: [...l.tags, ...l.stack, l.bestFor, D.libraryCategories[l.category]].join(" ") }));
+const libraries = D.libraries.map(l => ({ ...l, title: l.name, frameworks: CatalogSearch.frameworks(l), tier: l.pricing === "freemium" ? "free" : l.pricing, keywords: [...l.tags, ...l.stack, l.bestFor, D.libraryCategories[l.category]].join(" ") }));
 const root = document.documentElement;
 const state = { mode: "components", category: "" };
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const tierText = { free: "Free", pro: "Paid", paid: "Paid", freemium: "Free and paid", unknown: "Check price on site" };
 
 for (const l of [...D.libraries].sort((a, b) => a.name.localeCompare(b.name))) if (D.components.some(c => c.library === l.id)) $("lib").append(new Option(l.name, l.id));
+
+// Lists the frameworks that have something in this mode, and keeps the current choice when it can.
+function fillFrameworks() {
+  const has = new Set((state.mode === "libraries" ? libraries : components).flatMap(x => x.frameworks)), old = $("fw").value;
+  $("fw").replaceChildren(new Option("All frameworks", ""), ...Object.entries(CatalogSearch.FRAMEWORKS).filter(([id]) => has.has(id)).map(([id, label]) => new Option(label, id)));
+  $("fw").value = has.has(old) ? old : "";
+}
+fillFrameworks();
 
 function thumb(x) {
   const draw = () => (box.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${THUMBS[x.category]}</svg>`);
@@ -226,7 +234,7 @@ function addRows() {
 function render() {
   const isLib = state.mode === "libraries", items = isLib ? libraries : components;
   const cats = isLib ? D.libraryCategories : D.componentCategories;
-  const opts = { library: isLib ? "" : $("lib").value, free: $("free").checked };
+  const opts = { library: isLib ? "" : $("lib").value, framework: $("fw").value, free: $("free").checked };
   const base = CatalogSearch.search(items, $("q").value, opts);
   const counts = {}; for (const x of base) counts[x.category] = (counts[x.category] || 0) + 1;
   hits = state.category ? base.filter(x => x.category === state.category) : base;
@@ -253,8 +261,8 @@ function toResults() {
 const reset = () => { render(); toResults(); };
 let timer;
 $("q").oninput = () => { clearTimeout(timer); timer = setTimeout(reset, 120); };
-$("lib").onchange = $("free").onchange = reset;
-document.querySelectorAll("[data-mode]").forEach(b => (b.onclick = () => { state.mode = b.dataset.mode; state.category = ""; reset(); }));
+$("lib").onchange = $("fw").onchange = $("free").onchange = reset;
+document.querySelectorAll("[data-mode]").forEach(b => (b.onclick = () => { state.mode = b.dataset.mode; state.category = ""; fillFrameworks(); reset(); }));
 const shrink = () => root.style.setProperty("--y", Math.max(0, Math.min(scrollY, 60)));
 addEventListener("scroll", shrink, { passive: true });
 shrink();

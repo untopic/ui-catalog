@@ -43,6 +43,9 @@ test("search ranks, filters and falls back", () => {
   assert.ok(search(indexed, "modal").some(c => /dialog/i.test(c.title)), "synonyms");
   assert.ok(search(indexed, "text reveal", { free: true }).every(c => c.tier === "free"));
   assert.ok(search(indexed, "button", { library: "magic-ui" }).every(c => c.library === "magic-ui"));
+  for (const framework of ["react", "vue", "svelte", "react-native", "swiftui", "html"]) assert.ok(search(indexed, "", { framework }).every(c => c.frameworks.includes(framework)) && search(indexed, "", { framework }).length, framework);
+  assert.deepEqual(indexed.find(c => c.id === "heroui/button-native").frameworks, ["react-native"]);
+  assert.deepEqual(indexed.find(c => c.id === "heroui/button").frameworks, ["react"]);
   assert.ok(search(indexed, "kanban zzzunknown").length > 0, "partial match");
   assert.equal(search(indexed, "zzzunknown").length, 0);
   assert.ok(Math.max(...Object.values(search(indexed, "button", { perLibrary: 3 }).reduce((m, c) => ((m[c.library] = (m[c.library] || 0) + 1), m), {}))) <= 3);
@@ -53,5 +56,5 @@ test("command line returns JSON and rejects bad input", () => {
   assert.equal(out.length, 2);
   assert.ok(out[0].url && !("_ix" in out[0]));
   assert.equal(JSON.parse(cli("shader", "--libraries", "--json").stdout).some(l => l.id === "vgpu"), true);
-  for (const bad of [["x", "--library", "nope"], ["x", "--category", "nope"], ["x", "--limit", "0"], ["x", "--nope"]]) assert.equal(cli(...bad).status, 2, bad.join(" "));
+  for (const bad of [["x", "--library", "nope"], ["x", "--category", "nope"], ["x", "--framework", "nope"], ["x", "--limit", "0"], ["x", "--nope"]]) assert.equal(cli(...bad).status, 2, bad.join(" "));
 });

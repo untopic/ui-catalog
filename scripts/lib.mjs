@@ -5,7 +5,7 @@ export const root = new URL("../", import.meta.url);
 export const read = p => readFileSync(new URL(p, root), "utf8");
 export const libraries = JSON.parse(read("data/libraries.json"));
 export const loadComponents = () => read("data/components.jsonl").trim().split("\n").map(JSON.parse);
-export const search = globalThis.CatalogSearch.search;
+export const { search, frameworks, FRAMEWORKS } = globalThis.CatalogSearch;
 
 export const LIBRARY_CATEGORIES = {
   "component-library": "Component libraries",
@@ -50,10 +50,10 @@ export function categorize(item) {
   return item.fallback ?? "other";
 }
 
-// Adds the search keywords that come from the component's library.
+// Adds the frameworks and search keywords that come from the component's library.
 export function withKeywords(components) {
   const byId = Object.fromEntries(libraries.map(l => [l.id, l]));
-  return components.map(c => ({ ...c, keywords: `${COMPONENT_CATEGORIES[c.category][0]} ${byId[c.library].name} ${byId[c.library].stack.join(" ")}` }));
+  return components.map(c => ({ ...c, frameworks: frameworks(byId[c.library], c.id), keywords: `${COMPONENT_CATEGORIES[c.category][0]} ${byId[c.library].name} ${byId[c.library].stack.join(" ")}` }));
 }
 
 // What a new import of one library lost compared with the last one, as "name before → after". Empty means it looks normal.

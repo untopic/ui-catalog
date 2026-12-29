@@ -15,8 +15,16 @@ globalThis.CatalogSearch = (() => {
   const expand = w => [...new Set([w, ...SYNONYMS.filter(g => g.includes(w)).flat()])];
   const has = (list, w) => list.includes(w) ? 1 : w.length > 2 && list.some(x => x.startsWith(w)) ? 0.6 : 0;
 
-  // items need: title, description, keywords (string). Returns items ordered by relevance.
-  function search(items, query, { category, library, free, limit = Infinity, perLibrary = Infinity } = {}) {
+  // Frameworks a library supports, or one of its components when id is given. "componentFrameworks" in libraries.json
+  // maps id patterns to frameworks, first match wins, for libraries whose components do not all support the same ones.
+  const FRAMEWORKS = { react: "React", vue: "Vue", svelte: "Svelte", solid: "Solid", angular: "Angular", "web-components": "Web Components", "react-native": "React Native", swiftui: "SwiftUI", webflow: "Webflow", html: "No framework" };
+  function frameworks({ stack, componentFrameworks = {} }, id) {
+    const rule = id && Object.entries(componentFrameworks).find(([pattern]) => new RegExp(pattern).test(id));
+    return rule ? rule[1] : Object.keys(FRAMEWORKS).filter(f => stack.includes(f) || (f === "html" && stack.includes("javascript")));
+  }
+
+  // items need: title, description, keywords (string), frameworks (list). Returns items ordered by relevance.
+  function search(items, query, { category, library, framework, free, limit = Infinity, perLibrary = Infinity } = {}) {
     const all = words(query), terms = all.filter(w => !STOP.has(w));
     const q = (terms.length ? terms : all);
     const phrase = q.join(" ");
@@ -24,6 +32,7 @@ globalThis.CatalogSearch = (() => {
     for (const it of items) {
       if (category && it.category !== category) continue;
       if (library && it.library !== library) continue;
+      if (framework && !it.frameworks.includes(framework)) continue;
       if (free && it.tier !== "free") continue;
       const ix = it._ix ??= { t: words(it.title), k: words(it.keywords), d: words(it.description) };
       let score = 0, hit = 0;
@@ -55,5 +64,5 @@ globalThis.CatalogSearch = (() => {
     }
     return out;
   }
-  return { search };
+  return { search, frameworks, FRAMEWORKS };
 })();

@@ -53,8 +53,7 @@ html { scroll-padding-top: 182px; }
 .field svg { position: absolute; left: calc(28px - 4px * var(--p)); top: 50%; width: calc(26px - 6px * var(--p)); aspect-ratio: 1; transform: translateY(-50%); color: var(--mute); pointer-events: none; }
 #q { appearance: none; display: block; text-transform: uppercase; width: 100%; height: calc(80px - 28px * var(--p)); padding: 0 28px 0 calc(70px - 12px * var(--p)); border: 1px solid light-dark(#8e8e96, #5c5c64); border-radius: 999px; background: var(--bg); font: 400 calc(24px - 6px * var(--p))/1.2 "Geist Mono", ui-monospace, Menlo, monospace; letter-spacing: -.01em; caret-color: var(--accent); outline: none; transition: border-color .12s ease-out; }
 #q::-webkit-search-cancel-button { appearance: none; width: 44px; height: 44px; margin-right: -10px; background: var(--mute); cursor: pointer; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 4l16 16M20 4L4 20'/%3E%3C/svg%3E") center / calc(26px - 6px * var(--p)) no-repeat; }
-#q:not(:placeholder-shown)::-webkit-search-cancel-button { opacity: 1; pointer-events: auto; } /* browsers hide it when the field loses focus */
-#q::placeholder { color: var(--mute); opacity: 1; }
+#q:not(:placeholder-shown)::-webkit-search-cancel-button { opacity: 1; pointer-events: auto; } /* browsers hide it when the field loses focus; :placeholder-shown needs the blank placeholder */
 #q:is(:hover, :focus) { border-color: var(--fg); }
 #q:focus { box-shadow: inset 0 0 0 1px var(--fg); }
 .controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; padding: calc(28px - 16px * var(--p)) 0; }
@@ -163,7 +162,7 @@ nav [aria-pressed="true"] span { color: inherit; }
 <div class="wrap find"><div>
   <div class="field">
     <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg>
-    <input id="q" type="search" placeholder="Search" aria-label="Search the catalog" autocomplete="off" spellcheck="false" autofocus>
+    <input id="q" type="search" placeholder=" " aria-label="Search the catalog" autocomplete="off" spellcheck="false" autofocus>
   </div>
   <div class="controls">
     <span class="seg" role="group" aria-label="What to search">
